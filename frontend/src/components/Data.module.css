@@ -1,0 +1,45 @@
+/* ── Table: 가안 table 13px · 패딩 7/8 · 머리 #f9fafb 600, .ink 는 남색 머리 ── */
+.table { width: 100%; border-collapse: collapse; font: var(--type-table); background: var(--color-bg-surface); }
+.table th, .table td { border-bottom: 1px solid var(--color-border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.table th { background: var(--color-bg-subtle); color: var(--gray-700); font-weight: 600; }
+.table[data-variant='ink'] th { background: var(--color-nav-bg); color: var(--white); }
+.table [data-numeric] { text-align: right; }
+.table tbody tr:hover td { background: var(--color-row-hover-bg); }
+/* 선택 면(#fff3e8)만으로는 1.09:1 → 왼쪽 막대를 더한다 */
+.table tr[aria-selected='true'] td { background: var(--color-selected-bg); }
+.table tr[aria-selected='true'] td:first-child { box-shadow: inset 3px 0 0 var(--color-selected-text); }
+
+/* ── Pagination: 가안 오른쪽 정렬 12px ── */
+.pager { display: flex; gap: 4px; align-items: center; justify-content: flex-end; margin-top: 8px; font: var(--type-meta); color: var(--color-text-muted); }
+.pager a { min-width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; text-decoration: none; color: var(--color-text); }
+.pager a[aria-current='page'] { background: var(--color-text); color: var(--white); font-weight: 600; }
+
+/* ── Steps: 가안 .steps 칸 ── */
+.steps { display: flex; gap: 6px; list-style: none; margin: 0 0 12px; padding: 0; }
+.steps li { flex: 1; text-align: center; padding: 6px; border-radius: 6px; background: var(--bg); font: var(--type-meta); color: var(--color-text); }
+.steps li[data-state='done'] { background: var(--green-bg); color: var(--green-text); }
+.steps li[data-state='on'] { background: var(--color-primary-bg); color: var(--color-primary-text); font-weight: 600; }
+.steps li[data-state='off'] { background: var(--white); border: 1px dashed var(--gray-400); color: var(--color-text-muted); }
+
+/* ── KpiCard: 가안 .card.kpi ── */
+.kpi { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 12px; background: var(--color-bg-surface); }
+.kpi small { display: block; font: var(--type-meta); color: var(--color-text-muted); }
+.kpi b { display: block; font: var(--type-kpi); margin-top: 4px; }
+.kpi[data-tone='danger'] b { color: var(--red-text); }
+.unit { font-size: 14px; font-weight: 600; margin-left: 2px; }
+
+/* ── ProgressBar: 가안 .bar ── */
+.barWrap { display: flex; align-items: center; gap: 8px; }
+.bar { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 60px; }
+.bar i { display: block; height: 100%; background: var(--gray-700); }
+.bar i[data-tone='late'] { background: var(--red); }
+.bar i[data-tone='done'] { background: var(--green); }
+
+/* ── ConditionList: 가안 .chk .ok .ng ── */
+.chk { list-style: none; margin: 0; padding: 0; }
+.chk li { display: flex; gap: 8px; padding: 3px 0; font: var(--type-body); }
+.mark { width: 16px; flex: none; font-weight: 700; }
+.chk li[data-state='ok'] .mark { color: var(--green-text); }
+.chk li[data-state='fail'] .mark { color: var(--red-text); }
+.chk li[data-state='wait'] .mark { color: var(--color-text-muted); }
+.hint { display: block; font: var(--type-meta); color: var(--color-text-muted); }
