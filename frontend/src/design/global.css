@@ -25,6 +25,9 @@ img, svg { display: inline-block; vertical-align: middle; }
 
 .num { font-variant-numeric: tabular-nums; }
 
+/* 가안 .hl 검색어 강조. 별도 부품 없이 mark 요소로 */
+mark { background: var(--highlight); color: var(--color-text); padding: 0 1px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
