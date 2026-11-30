@@ -1,0 +1,49 @@
+/* ── Toc: 가안 .toc ── */
+.toc { font: var(--type-table); }
+.toc a { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 4px; color: var(--color-text); text-decoration: none; }
+.toc a:hover { background: var(--color-row-hover-bg); }
+.toc a[aria-current] { background: var(--color-selected-bg); color: var(--color-selected-text); font-weight: 600; }
+.ch { font: var(--type-meta); color: var(--color-text-muted); margin-top: 6px; padding: 0 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; margin-left: auto; background: var(--orange-700); }
+.dot[data-change='added'] { background: var(--green-text); }
+
+/* ── ArticleBox: 가안 .art · .art.on ── */
+.art { padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; border: 2px solid transparent; }
+.art[aria-current] { border-color: var(--color-current-article-border); background: var(--color-current-article-bg); }
+.artHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.artTitle { margin: 0; font: var(--type-article-title); }
+.sp { flex: 1; }
+.artBody { font: var(--type-article); }
+.artBody p { margin: 0; padding-left: 1.3em; text-indent: -1.3em; }
+
+/* ── DiffText: 가안 .del · .add, 추가 글자만 진한 초록(00 G5) ── */
+.del { color: var(--red); text-decoration: line-through; }
+.ins { color: var(--green-text); text-decoration: underline; }
+
+/* ── Tile: 가안 .tile ── */
+.tile { border: 1px solid var(--color-border); border-radius: var(--radius-tile); padding: 10px; display: flex; gap: 8px; align-items: center; color: var(--color-text); text-decoration: none; background: var(--color-bg-surface); }
+.tile:hover { border-color: var(--gray-400); }
+.tile b { display: block; }
+.tile small { display: block; color: var(--color-text-muted); font: var(--type-meta); }
+.tileIcon { background: var(--orange-50); color: var(--orange-700); border-radius: 8px; padding: 6px; display: inline-flex; }
+
+/* ── TopicColumn: 가안 TP-01 단계 카드 ── */
+.column { list-style: none; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 12px; background: var(--color-bg-subtle); }
+.columnTitle { margin: 0 0 8px; font: var(--type-section); display: flex; align-items: center; gap: 6px; }
+.order { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 12px; align-items: center; justify-content: center; }
+.topicCard { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 10px; background: var(--color-bg-surface); margin-bottom: 6px; }
+.topicCard p { margin: 4px 0 0; }
+.topicLink { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.topicLink:hover { text-decoration: underline; }
+.missing { margin: 0 0 6px; padding: 10px; border-radius: 8px; background: #fffbeb; border: 1px solid #fcd34d; }
+
+/* ── SearchPill: 가안 .search 알약 ── */
+.searchWrap { position: relative; }
+.search { border: 2px solid var(--color-border-search); border-radius: var(--radius-badge); padding: 10px 18px; display: flex; gap: 10px; align-items: center; background: var(--color-bg-surface); }
+.searchWrap[data-size='small'] .search { padding: 6px 14px; }
+.search:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.search input { border: 0; outline: 0; flex: 1; font-size: 15px; background: transparent; min-width: 0; }
+.sugg { position: absolute; left: 0; right: 0; top: calc(100% + 6px); list-style: none; margin: 0; padding: 4px 0; background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay); z-index: 5; }
+.sugg li { display: flex; gap: 8px; padding: 8px 14px; cursor: pointer; }
+.sugg li[aria-selected='true'] { background: var(--color-selected-bg); box-shadow: inset 3px 0 0 var(--color-selected-text); }
+.kind { margin-left: auto; font: var(--type-meta); color: var(--color-text-muted); }
