@@ -17,7 +17,7 @@
 /* ── Steps: 가안 .steps 칸, 높이 32 ── */
 .steps { display: flex; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
 .steps li { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-control); background: var(--bg); font: var(--text-caption); color: var(--color-text); text-align: center; }
-.steps li[data-state='done'] { background: var(--green-bg); color: var(--green-text); }
+.steps li[data-state='done'] { background: var(--color-bg-surface); box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text-muted); }
 /* 「지금 위치」는 남색: 주황은 「할 일(주 버튼)」에만 쓴다 */
 .steps li[data-state='on'] { background: var(--color-step-current-bg); color: var(--color-step-current-text); font: var(--text-caption-strong); }
 .steps li[data-state='off'] { background: var(--white); border: 1px dashed var(--gray-400); color: var(--color-text-muted); }
@@ -35,13 +35,13 @@
 .bar { flex: 1; height: var(--progress-height); background: var(--line); border-radius: var(--radius-pill); overflow: hidden; min-width: 60px; }
 .bar i { display: block; height: 100%; background: var(--gray-700); }
 .bar i[data-tone='late'] { background: var(--red); }
-.bar i[data-tone='done'] { background: var(--green); }
+.bar i[data-tone='done'] { background: var(--navy); }
 
 /* ── ConditionList: 가안 .chk .ok .ng ── */
 .chk { list-style: none; margin: 0; padding: 0; }
 .chk li { display: flex; gap: var(--space-2); padding: var(--space-1) 0; font: var(--text-body); }
 .mark { display: inline-flex; padding-top: var(--space-1); flex: none; }
-.chk li[data-state='ok'] .mark { color: var(--green-text); }
+.chk li[data-state='ok'] .mark { color: var(--color-text); }
 .chk li[data-state='fail'] .mark { color: var(--red-text); }
 .chk li[data-state='wait'] .mark { color: var(--color-text-muted); }
 .hint { display: block; font: var(--text-caption); color: var(--color-text-muted); }

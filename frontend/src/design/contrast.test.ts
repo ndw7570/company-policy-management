@@ -39,8 +39,7 @@ describe('색 대비 (WCAG 2.2 AA)', () => {
 type P = keyof typeof primitive
 // Badge.module.css 의 글자 / 면 쌍. 배지는 11px 이라 4.5:1 미만 금지
 const BADGE: [P, P][] = [
-  ['gray-700', 'bg'], ['green-text', 'green-bg'], ['blue-text', 'blue-bg'], ['red-text', 'red-bg'],
-  ['orange-700', 'orange-100'], ['indigo-text', 'indigo-bg'], ['amber-text', 'white'],
+  ['gray-700', 'bg'], ['white', 'navy'], ['gray-700', 'white'], ['gray-500', 'white'], ['red-text', 'red-bg'], ['amber-text', 'white'],
 ]
 describe('배지 대비', () => {
   it.each(BADGE)('%s / %s ≥ 4.5', (fg, bg) => {
