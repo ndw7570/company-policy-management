@@ -1,7 +1,8 @@
-import { useId, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react'
+import { useId, type ComponentPropsWithRef, type MouseEvent, type ReactNode } from 'react'
 import s from './Button.module.css'
 
-type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> & {
+// React 19: ref 가 일반 속성이라 forwardRef 없이 ...rest 로 button 까지 간다(ConfirmDialog 첫 포커스용)
+type Props = Omit<ComponentPropsWithRef<'button'>, 'disabled'> & {
   variant?: 'default' | 'primary' | 'danger'
   /** 주면 비활성. 왜 못 누르는지 버튼 옆에 글자로 보인다(가안은 투명도만 있어 이유를 알 수 없었다) */
   disabledReason?: string

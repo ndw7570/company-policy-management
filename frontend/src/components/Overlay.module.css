@@ -1,0 +1,16 @@
+/* ── ConfirmDialog: 가안 .card 모양(반경 10) + 겹침 그림자 ── */
+.backdrop { position: fixed; inset: 0; background: rgb(17 24 39 / 0.4); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.dialog { width: min(480px, calc(100vw - 32px)); background: var(--color-bg-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay); padding: 18px 20px; }
+.dialogTitle { margin: 0 0 8px; font: var(--type-page-title); }
+.dialogBody { font: var(--type-body); }
+.dialogActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+/* ── Toast: 아래 가운데 ── */
+.toastArea { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 60; }
+.toast { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-banner); background: var(--color-tooltip-bg); color: var(--color-tooltip-text); box-shadow: var(--shadow-overlay); font: var(--type-body); }
+.toast[data-tone='error'] { background: var(--red-text); }
+.toastClose { border: 0; background: transparent; color: inherit; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; }
+
+/* ── Tooltip: 먹 면 흰 글씨 12px ── */
+.tipWrap { position: relative; display: inline-flex; }
+.tip { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--color-tooltip-bg); color: var(--color-tooltip-text); font: var(--type-meta); padding: 4px 8px; border-radius: 6px; white-space: nowrap; z-index: 40; }
