@@ -23,7 +23,7 @@ const TEXT: [C, C][] = [
 ]
 const NON_TEXT: [C, C][] = [
   ['border-input', 'bg-surface'], ['border-search', 'bg-surface'], ['focus', 'bg-surface'],
-  ['current-article-border', 'current-article-bg'], ['nav-active-bar', 'nav-bg'],
+  ['current-article-border', 'current-article-bg'], ['nav-active-bar', 'nav-active'],
   ['focus', 'bg-app'], ['focus', 'selected-bg'],
 ]
 

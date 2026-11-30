@@ -1,14 +1,14 @@
-/* 가안 .side: 폭 200 · 남색 · 묶음 제목 주황 · 현재 면 navy2. 메뉴 글자 13 → 14, 묶음 제목 11 → 12(05 §2) */
+/* 가안 .side: 폭 200. v3 에서 짙은 남색 면 → 밝은 종이 면(화면에서 가장 큰 색 덩어리라 템플릿 인상을 가장 많이 만든다). 현재 = 흰 면 + 주황 막대 */
 .side { width: var(--nav-width); background: var(--color-nav-bg); color: var(--color-nav-text); padding: var(--space-4) var(--space-2); display: flex; flex-direction: column; flex: none; }
-.side :focus-visible { outline-color: var(--white); }
-.logo { display: flex; align-items: center; gap: var(--space-2); color: var(--white); font: var(--text-body-strong); margin: 0 var(--space-2) var(--space-4); }
+.side :focus-visible { outline-color: var(--color-focus); }
+.logo { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text); font: var(--text-body-strong); margin: 0 var(--space-2) var(--space-4); }
 .logo i { background: var(--orange); color: var(--ink); font: var(--text-caption-strong); font-style: normal; border-radius: var(--radius-control); padding: 0 var(--space-1); }
 .grp { font: var(--text-caption); color: var(--color-nav-group); margin: var(--space-3) var(--space-2) var(--space-1); }
 .list { list-style: none; margin: 0; padding: 0; }
 .m { display: flex; justify-content: space-between; align-items: center; height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-control); font: var(--text-body); color: var(--color-nav-text); text-decoration: none; }
-.m:hover { color: var(--white); }
-/* 현재 면(#252b45)만으로는 남색 대비 1.24:1 → 왼쪽 주황 막대(6.15:1)를 더한다 */
-.m[aria-current='page'] { background: var(--color-nav-active); color: var(--white); font: var(--text-body-strong); box-shadow: inset 3px 0 0 var(--color-nav-active-bar); }
-.count { display: inline-flex; align-items: center; height: var(--badge-height); background: var(--white); color: var(--navy); border-radius: var(--radius-pill); padding: 0 var(--space-2); font: var(--text-caption-strong); }
-.me { margin-top: auto; border-top: 1px solid rgb(255 255 255 / 0.13); padding: var(--space-3) var(--space-2) 0; font: var(--text-caption); color: var(--white); }
+.m:hover { color: var(--color-text); background: var(--color-nav-active); }
+/* 흰 현재 면만으로는 종이 면과 대비가 약하다 → 왼쪽 주황 막대 + 굵은 글자를 더한다 */
+.m[aria-current='page'] { background: var(--color-nav-active); color: var(--color-text); font: var(--text-body-strong); box-shadow: inset 3px 0 0 var(--color-nav-active-bar); }
+.count { display: inline-flex; align-items: center; height: var(--badge-height); background: var(--navy); color: var(--white); border-radius: var(--radius-pill); padding: 0 var(--space-2); font: var(--text-caption-strong); }
+.me { margin-top: auto; border-top: 1px solid var(--color-border); padding: var(--space-3) var(--space-2) 0; font: var(--text-caption); color: var(--color-text); }
 .me span { display: block; color: var(--color-nav-text); }
