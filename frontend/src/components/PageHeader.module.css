@@ -1,0 +1,7 @@
+.wrap { margin-bottom: 12px; }
+.back { font: var(--type-meta); text-decoration: none; display: inline-flex; align-items: center; gap: 2px; margin-bottom: 4px; }
+.hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.title { margin: 0; font: var(--type-page-title); }
+.sp { flex: 1; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.meta { margin: 4px 0 0; font: var(--type-meta); color: var(--color-text-muted); }

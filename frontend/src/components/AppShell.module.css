@@ -1,0 +1,6 @@
+/* 가안 .app: 흰 면 · 반경 12 · 얕은 그림자 · 메뉴 + 본문 */
+.app { display: flex; background: var(--color-bg-surface); border-radius: var(--radius-app); overflow: hidden; box-shadow: var(--shadow-card); min-height: 640px; position: relative; }
+.main { flex: 1; padding: 20px 24px; overflow: auto; min-width: 0; }
+.main:focus { outline: none; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 10; background: var(--white); color: var(--ink); padding: 8px 12px; border-radius: 6px; }
+.skip:focus { left: 8px; }
