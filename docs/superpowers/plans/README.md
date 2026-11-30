@@ -2,6 +2,8 @@
 
 스펙: `C:\ai-cortex\agent\projects\P017-company-policy-management\plan\specs\20_개발자_도메인브리핑_v2\` (사내 한정. 이 저장소에 복사하지 않는다)
 
+요구사항 · 기능 스펙(speckit): `C:\ai-cortex\agent\projects\P017-company-policy-management\plan\specs\001-policy-mvp\spec.md` (US 9 · FR 61 · SC 11. 사내 한정, 이 저장소에 복사하지 않는다). 계획1=US2 · US3, 계획2=US4, 계획3=US1 · US5, 계획4=US6~8, 계획5=US9.
+
 스펙이 하위 시스템 다섯으로 갈라져서 계획도 다섯이다. 앞 계획의 **Interfaces**를 뒤 계획이 쓴다. 순서대로 한다.
 
 | # | 계획 | 배포 | 만드는 것 | 상태 |
