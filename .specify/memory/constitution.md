@@ -1,50 +1,85 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# 사규 관리 프로그램 (P017) Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 정본은 승인된 판이다
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- 확정 판은 사규의 정본이다. 검수를 통과한 확정 판과 그 조문은 어떤 경로로도 수정 · 삭제할 수 없다(MUST).
+- 고칠 일이 있으면 현행 확정 판을 복제한 새 초안 판에서 고친다. 한 사규에 초안 · 심의 판은 동시에 하나만 둔다(MUST).
+- 확정본 파일(PDF 등)은 승인 증빙으로 판에 첨부한다. 화면은 판 상태(초안 · 심의 · 확정 · 검수 전)를 항상 표시한다(MUST).
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+근거: 확정된 규정이 사후에 바뀌면 신구 대조 · 인용 링크 · 알림이 모두 거짓이 된다.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. 원천은 프로그램 DB 하나다
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+- 전환일 이후 사규 · 판 · 안건 · 회차의 입력은 프로그램에서만 한다. 관리대장 시트는 전환일에 1회 들여오고 잠근다(MUST).
+- 두 군데(시트 · 프로그램)에 입력하는 기간을 두지 않는다(MUST NOT).
+- 레거시용 내보내기는 DB → 시트 한 방향이며, 확정 판의 값만 내보낸다(MUST).
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+근거: 지난 사고(PDF 오이동 · 기록 소실 · 공개범위 오류)는 검증 없는 시트 입력이 공통 원인이었다.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. 기본 거부, 비공개 본문 미적재
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- 명시된 역할 밖의 기능 · 데이터는 기본 거부한다(MUST).
+- 초안 · 심의 판은 법무와 해당 주관부서 외에 목록 · 검색 · 대조 · 홈 · 내보내기 어디에도 노출하지 않는다(MUST).
+- 공개 등급 · 열람 범위 필드는 처음부터 둔다. 등급별 판정 규칙은 HR 연동과 함께 별도 설계 뒤 적용한다. 그 전까지 비공개 사규는 본문을 넣지 않고 목록 · 메타데이터만 둔다(MUST).
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+근거: 권한 밖 노출은 한 건이라도 되돌릴 수 없다.
+
+### IV. 승인 전 검수
+
+- 판의 조문은 확정본 글자와 조 단위로 대조한다. 미해소 차이가 있으면 판을 확정할 수 없다(MUST).
+- 글자를 뽑을 수 없는 확정본은 「추출 불가」로 두고 확정본 열기만 제공한다.
+- 전환일에 들여온 판은 검수 전이라도 「검수 전」 표시와 함께 조회 · 검색에 노출한다. 검수 통과 전까지는 글자 바로잡기를 허용하고 기록한다.
+
+근거: 조문 데이터를 믿을 수 없으면 검색 · 대조가 정본을 대신할 수 없다.
+
+### V. 기록은 사실대로, 지우지 않는다
+
+- 모든 표는 감사 컬럼 6종(작성 · 수정 · 삭제의 주체와 일시)을 가진다. 삭제는 표시만 한다(MUST).
+- 상태 전환 · 속성 변경 · 역할 변경은 바뀌기 전 · 후 값을 추가 전용 기록에 남긴다(MUST).
+- 들여오기 · 내보내기 · 알림 발송 · 동기화는 실제 결과대로 기록한다. 실패를 성공으로 기록하지 않는다(MUST NOT).
+
+근거: 규정 관리는 "언제 누가 무엇을 바꿨나"에 답해야 하는 업무다.
+
+### VI. 테스트 먼저 (협상 불가)
+
+- 모든 기능 코드는 실패하는 테스트를 먼저 쓰고, 실패를 확인한 뒤 구현한다(MUST).
+- 위 원칙 I · II · III · V 를 지키는 동작(불변, 내보내기 제외, 노출 차단, 기록)은 각각 자동 테스트로 고정한다(MUST).
+- "됐다"고 말하기 전에 테스트 · 빌드를 실제로 돌리고 출력으로 확인한다(MUST).
+
+### VII. 중요한 불변식은 이중으로 막는다
+
+- 확정 판 불변, 열린 판 하나 같은 핵심 불변식은 응용 계층과 DB 제약(제약 · 트리거) 두 곳에서 막는다(MUST).
+- 한 곳이 우회돼도(직접 쿼리 · 마이그레이션 · 관리 도구) 다른 곳이 막아야 한다.
+
+근거: 레거시 사고는 모두 "막는 장치가 하나도 없음"에서 났다.
+
+### VIII. 단순함
+
+- 요청되지 않은 기능 · 설정 · 추상화를 만들지 않는다(MUST NOT). 규모(사규 약 100건 · 조문 수천 개 · 사용자 수백 명)에 맞는 가장 단순한 구조를 고른다.
+- 새 외부 시스템 · 서비스를 들이려면 계획서의 복잡도 표에 이유를 적는다(MUST).
+- 1차 범위 밖: 조문 편집기, AI 질의응답, 영문판, 전자결재 · 위원회 시스템 대체.
+
+## 데이터 · 보안 제약
+
+- 사규 원본 · 관리대장 원본은 사내 최고기밀이다. 개발 · 시험에는 가명 사본만 쓴다(MUST).
+- 사규ID(`S` + 4자리)는 한 번 발급하면 바꾸거나 재사용하지 않는다. 모든 연결은 사규ID로 하고 사규번호 · 명칭은 속성으로 둔다(MUST).
+- 비밀값(자격 증명 · 키)은 저장소에 넣지 않는다(MUST NOT).
+- 회사 문서 저장소에 서버 자격으로 접근할 수 있는지는 미확인이다. 확인 전까지 파일 업로드 · 다운로드 방식을 기본으로 한다.
+
+## 개발 흐름 · 품질 관문
+
+- 기획 산출물(스펙 · 계획 · 작업)은 `plan\specs\` 에, 코드는 코드 저장소에 둔다. 저장소에는 스펙 경로만 링크한다.
+- 기능 단위로: 스펙 → 계획(헌법 검사 통과) → 작업 → 구현 → 검증 → 코드 리뷰.
+- 배포 조건: 전체 테스트 통과, 들여오기 리허설 결과서, 판 전환 시험(초안 → 심의 → 확정 · 폐기) 통과. 권한 설계 뒤에는 역할 × 공개 등급 권한 시험 통과를 추가한다.
+- 커밋은 하되 원격 푸시는 사람이 한다.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- 이 헌법은 스펙 · 계획 · 작업 · 구현보다 우선한다. 충돌하면 헌법을 따르거나 헌법을 먼저 개정한다.
+- 개정: 변경 이유와 영향을 적어 사용자(dw.nam) 승인을 받고, Sync Impact Report 를 남긴다. PM 원칙과 관련된 개정(I · II · III)은 PM 동의를 함께 받는다.
+- 버전: 원칙 삭제 · 재정의는 MAJOR, 원칙 · 절 추가나 실질 확장은 MINOR, 문구 정리는 PATCH.
+- 준수 점검: 계획 단계의 「Constitution Check」 와 `speckit-analyze` 에서 위반을 확인한다. 위반을 정당화하려면 계획서 복잡도 표에 이유를 적는다.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-11-30 | **Last Amended**: 2026-11-30
