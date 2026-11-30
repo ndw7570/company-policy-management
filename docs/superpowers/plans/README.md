@@ -13,3 +13,13 @@
 | 5 | `05-dashboard-sop.md` | 2회 | 영역 × 판 × 단계 대시보드, 회차 진행, SOP 활동표 | 미작성 |
 
 권한 · 공개 등급 판정은 HR 연동과 함께 추후. 계획 1은 역할 명단과 필드만 둔다.
+
+## 계획 1에 반영할 설계 검토 결과 (`plan/specs/2026-11-30-사규관리프로그램-설계.md` §10)
+
+실행 전에 계획 1을 아래대로 고친다.
+
+- Task 2 · 3: 불변 트리거 조건에 `revision.extraction_state = 'match'` 추가. `Revision`에 `code_at`, `title_at` 스냅샷 컬럼(승인 때 사규 번호 · 명칭 복사)
+- Task 3: `approve()`에 `kind=repeal` 안건이면 사규 `status='repealed'`
+- Task 4: 회차 관리대장 **진행 중 회차만** 들여오기. 「제정 중」 행은 사규(`pending`) + 안건 + 빈 초안 판 생성
+- Task 4 또는 계획 2: 전환일 82건 확정 판의 조문을 PDF 파서로 넣고 `extraction_state='pending'`
+- 사용자 답 대기 2건(검수 전 조문 노출 여부, Google Workspace 서비스 계정 가능 여부)에 따라 계획 2 · 4의 들여오기 · 내보내기 · 수신자 경로가 갈림
