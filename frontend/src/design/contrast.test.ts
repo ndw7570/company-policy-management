@@ -19,10 +19,12 @@ const TEXT: [C, C][] = [
   ['primary-text', 'primary-hover'], ['link', 'bg-surface'], ['link', 'current-article-bg'], ['selected-text', 'selected-bg'],
   ['danger', 'bg-surface'], ['danger', 'danger-hover-bg'], ['disabled-text', 'disabled-bg'], ['tooltip-text', 'tooltip-bg'],
   ['text', 'button-hover-bg'], ['text', 'button-pressed-bg'],
+  ['step-current-text', 'step-current-bg'], ['text', 'selected-bg'], ['text', 'current-article-bg'],
 ]
 const NON_TEXT: [C, C][] = [
   ['border-input', 'bg-surface'], ['border-search', 'bg-surface'], ['focus', 'bg-surface'],
   ['current-article-border', 'current-article-bg'], ['nav-active-bar', 'nav-bg'],
+  ['focus', 'bg-app'], ['focus', 'selected-bg'],
 ]
 
 describe('색 대비 (WCAG 2.2 AA)', () => {

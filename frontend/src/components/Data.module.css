@@ -5,9 +5,9 @@
 .table[data-variant='ink'] th { background: var(--color-nav-bg); color: var(--white); }
 .table [data-numeric] { text-align: right; }
 .table tbody tr:hover td { background: var(--color-row-hover-bg); }
-/* 선택 면(#fff3e8)만으로는 1.09:1 → 왼쪽 막대를 더한다 */
-.table tr[aria-selected='true'] td { background: var(--color-selected-bg); }
-.table tr[aria-selected='true'] td:first-child { box-shadow: inset 3px 0 0 var(--color-selected-text); }
+/* 선택 면만으로는 흰 바탕과 1.12:1 이라 글자를 굵게 · 남보라로 함께 바꾼다.
+   한쪽 막대는 쓰지 않는다(impeccable critique 2026-11-30: 주황 막대가 「지연」처럼 읽히고, 한쪽 띠는 흔한 AI 패턴) */
+.table tr[aria-selected='true'] td { background: var(--color-selected-bg); color: var(--color-selected-text); font: var(--text-body-strong); }
 
 /* ── Pagination: 칸 높이 28 → 32(다른 조작 요소와 같게) ── */
 .pager { display: flex; gap: var(--space-1); align-items: center; justify-content: flex-end; margin-top: var(--space-2); font: var(--text-caption); color: var(--color-text-muted); }
@@ -16,9 +16,10 @@
 
 /* ── Steps: 가안 .steps 칸, 높이 32 ── */
 .steps { display: flex; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
-.steps li { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-control); background: var(--bg); font: var(--text-caption); color: var(--color-text); text-align: center; }
+.steps li { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-control); background: var(--bg); font: var(--text-caption); color: var(--color-text); text-align: center; }
 .steps li[data-state='done'] { background: var(--green-bg); color: var(--green-text); }
-.steps li[data-state='on'] { background: var(--color-primary-bg); color: var(--color-primary-text); font: var(--text-caption-strong); }
+/* 「지금 위치」는 남색: 주황은 「할 일(주 버튼)」에만 쓴다 */
+.steps li[data-state='on'] { background: var(--color-step-current-bg); color: var(--color-step-current-text); font: var(--text-caption-strong); }
 .steps li[data-state='off'] { background: var(--white); border: 1px dashed var(--gray-400); color: var(--color-text-muted); }
 
 /* ── KpiCard: 가안 .card.kpi ── */
@@ -27,6 +28,7 @@
 .kpi b { display: block; font: var(--text-display); margin-top: var(--space-1); }
 .kpi[data-tone='danger'] b { color: var(--red-text); }
 .unit { font: var(--text-body-strong); margin-left: var(--space-1); }
+.kpiAction { display: inline-block; margin-top: var(--space-2); font: var(--text-caption); }
 
 /* ── ProgressBar: 가안 .bar ── */
 .barWrap { display: flex; align-items: center; gap: var(--space-2); font: var(--text-body); }
@@ -38,7 +40,7 @@
 /* ── ConditionList: 가안 .chk .ok .ng ── */
 .chk { list-style: none; margin: 0; padding: 0; }
 .chk li { display: flex; gap: var(--space-2); padding: var(--space-1) 0; font: var(--text-body); }
-.mark { width: 16px; flex: none; font: var(--text-body-strong); }
+.mark { display: inline-flex; padding-top: var(--space-1); flex: none; }
 .chk li[data-state='ok'] .mark { color: var(--green-text); }
 .chk li[data-state='fail'] .mark { color: var(--red-text); }
 .chk li[data-state='wait'] .mark { color: var(--color-text-muted); }

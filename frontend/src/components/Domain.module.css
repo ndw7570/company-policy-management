@@ -1,4 +1,4 @@
-/* ── Toc: 가안 .toc, 글자 13 → 14 ── */
+/* ── Toc: 가안 .toc. 현재 조 = 남보라 면 + 굵은 남보라 글자(주황은 주 버튼 몫) ── */
 .toc { font: var(--text-body); }
 .toc a { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-control); color: var(--color-text); text-decoration: none; }
 .toc a:hover { background: var(--color-row-hover-bg); }
@@ -7,37 +7,40 @@
 .dot { width: 8px; height: 8px; border-radius: 50%; margin-left: auto; background: var(--orange-700); }
 .dot[data-change='added'] { background: var(--green-text); }
 
-/* ── ArticleBox: 가안 .art · .art.on, 조 제목 · 본문 16(05 §2) ── */
+/* ── ArticleBox: 가안 .art · .art.on. 현재 조 테두리 남보라 ── */
 .art { padding: var(--space-2) var(--space-3); border-radius: var(--radius-card); margin-bottom: var(--space-2); border: 2px solid transparent; }
 .art[aria-current] { border-color: var(--color-current-article-border); background: var(--color-current-article-bg); }
 .artHead { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .artTitle { margin: 0; font: var(--text-heading); }
 .sp { flex: 1; }
-.artBody { font: var(--text-article); margin-top: var(--space-1); }
+/* 한글 정독 글은 한 줄 40자 안팎이 읽기 편하다: 넓은 화면에서도 조문 줄이 끝없이 늘지 않게 */
+.artBody { font: var(--text-article); margin-top: var(--space-1); max-width: 42em; }
 .artBody p { margin: 0; padding-left: var(--indent-hang); text-indent: calc(var(--indent-hang) * -1); }
 
 /* ── DiffText: 가안 .del · .add, 추가 글자만 진한 초록(00 G5) ── */
 .del { color: var(--red); text-decoration: line-through; }
 .ins { color: var(--green-text); text-decoration: underline; }
 
-/* ── Tile: 가안 .tile ── */
+/* ── Tile: 가안 .tile. 아이콘을 감싸던 옅은 주황 네모는 뺐다(흔한 AI 패턴, critique 2026-11-30) ── */
 .tile { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-3); display: flex; gap: var(--space-3); align-items: center; color: var(--color-text); text-decoration: none; background: var(--color-bg-surface); }
 .tile:hover { border-color: var(--gray-400); }
 .tile b { display: block; font: var(--text-body-strong); }
 .tile small { display: block; color: var(--color-text-muted); font: var(--text-caption); }
-.tileIcon { background: var(--orange-50); color: var(--orange-700); border-radius: var(--radius-control); padding: var(--space-2); display: inline-flex; }
+.tileIcon { color: var(--gray-700); display: inline-flex; }
 
-/* ── TopicColumn: 가안 TP-01 단계 카드, 제목 16 ── */
+/* ── TopicColumn: 가안 TP-01 단계 열. 안쪽은 카드 대신 구분선 목록(카드 안 카드 제거) ── */
 .column { list-style: none; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-3); background: var(--color-bg-subtle); }
 .columnTitle { margin: 0 0 var(--space-2); font: var(--text-heading); display: flex; align-items: center; gap: var(--space-2); }
 .order { display: inline-flex; width: var(--badge-height); height: var(--badge-height); border-radius: 50%; background: var(--ink); color: var(--white); font: var(--text-caption-strong); align-items: center; justify-content: center; }
-.topicCard { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--space-3); background: var(--color-bg-surface); margin-bottom: var(--space-2); font: var(--text-body); }
-.topicCard p { margin: var(--space-1) 0 0; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { padding: var(--space-2) 0; border-top: 1px solid var(--color-border); font: var(--text-body); }
+.row:first-child { border-top: 0; padding-top: 0; }
+.row p { margin: var(--space-1) 0 0; }
 .topicLink { font: var(--text-body-strong); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-1); }
 .topicLink:hover { text-decoration: underline; }
-.missing { margin: 0 0 var(--space-2); padding: var(--space-3); border-radius: var(--radius-card); background: #fffbeb; border: 1px solid #fcd34d; font: var(--text-body); }
+.missing { display: flex; gap: var(--space-2); align-items: flex-start; color: var(--amber-text); }
 
-/* ── SearchPill: 가안 .search 알약. 큰 = 높이 48 · 글자 16, 작은 = 높이 32 · 글자 14 ── */
+/* ── SearchPill: 가안 .search 알약. 평소 회색 테두리, 포커스일 때만 파랑 링 ── */
 .searchWrap { position: relative; }
 .search { border: 2px solid var(--color-border-search); border-radius: var(--radius-pill); height: var(--control-lg); padding: 0 var(--space-4); display: flex; gap: var(--space-2); align-items: center; background: var(--color-bg-surface); }
 .searchWrap[data-size='small'] .search { height: var(--control-md); padding: 0 var(--space-3); }
@@ -46,5 +49,7 @@
 .searchWrap[data-size='small'] .search input { font: var(--text-body); }
 .sugg { position: absolute; left: 0; right: 0; top: calc(100% + var(--space-1)); list-style: none; margin: 0; padding: var(--space-1) 0; background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay); z-index: 5; font: var(--text-body); }
 .sugg li { display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-4); cursor: pointer; }
-.sugg li[aria-selected='true'] { background: var(--color-selected-bg); box-shadow: inset 3px 0 0 var(--color-selected-text); }
+.sugg li[aria-selected='true'] { background: var(--color-selected-bg); color: var(--color-selected-text); font: var(--text-body-strong); }
 .kind { margin-left: auto; font: var(--text-caption); color: var(--color-text-muted); }
+/* 흐린 글자는 남보라 면 위에서 4.32:1 → 선택 줄에서는 선택 글자색을 따른다 */
+.sugg li[aria-selected='true'] .kind { color: var(--color-selected-text); }

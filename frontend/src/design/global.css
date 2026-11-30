@@ -16,6 +16,11 @@ body {
   background: var(--color-bg-app);
 }
 button, input, select, textarea { font: inherit; color: inherit; }
+
+/* 브라우저 기본 모양도 팔레트에서: 선택 영역 · 입력 커서 · 체크 · 라디오 */
+::selection { background: var(--color-selected-bg); color: var(--color-selected-text); }
+input, textarea { caret-color: var(--color-focus); }
+:root { accent-color: var(--ink); }
 a { color: var(--color-link); text-underline-offset: 3px; }
 img, svg { display: inline-block; vertical-align: middle; }
 

@@ -53,7 +53,7 @@ describe('Pagination', () => {
 })
 
 describe('Steps', () => {
-  it('완료는 ✓ 글자, 현재는 aria-current=step (색에만 기대지 않음)', async () => {
+  it('완료는 체크 아이콘 + 「완료」 글자, 현재는 aria-current=step (색에만 기대지 않음)', async () => {
     const { container } = render(<Steps label="안건 단계" steps={['기안', '심의', '승인']} current={1} />)
     const list = screen.getByRole('list', { name: '안건 단계' })
     const items = within(list).getAllByRole('listitem')
@@ -72,6 +72,11 @@ describe('KpiCard · ProgressBar', () => {
   it('KPI 는 라벨 · 숫자 · 단위를 한 문장으로 읽는다', async () => {
     const { container } = render(<KpiCard label="지연" value={3} unit="건" note="작성기한 경과" tone="danger" />)
     expect(screen.getByRole('group', { name: '지연' })).toHaveTextContent('지연3건작성기한 경과')
+    await expectNoA11yViolations(container)
+  })
+  it('KPI 는 숫자에서 바로 해당 목록으로 가는 링크를 둘 수 있다(숫자만 보여 주는 대시보드 카드는 행동으로 이어지지 않는다)', async () => {
+    const { container } = render(<KpiCard label="지연" value={3} unit="건" action={{ href: '#late', label: '지연 안건 보기' }} />)
+    expect(screen.getByRole('link', { name: '지연 안건 보기' })).toHaveAttribute('href', '#late')
     await expectNoA11yViolations(container)
   })
   it('진척 막대는 숫자를 함께 보이고 progressbar 값이 있다', async () => {

@@ -62,15 +62,14 @@ export function Catalog() {
     <ToastProvider>
       <div className={s.page}>
         <AppShell nav={<SideNav menu={MENU} role="L" current="#review" user={{ name: '시연', roleLabel: '법무' }} />}>
-          <PageHeader title="디자인 부품 카탈로그" badges={<Badge axis="class">가안 기반</Badge>}
-            meta={<MetaLine items={['design/components 01~03', '2026-11-30']} />} actions={<Button variant="primary">주 동작</Button>} />
+          <PageHeader title="디자인 부품 카탈로그" meta={<MetaLine items={['부품 31', '2026-11-30']} />} />
 
           <Section id="c-btn" title="Button · IconButton">
             <div className={s.row}>
               <Button>기본</Button><Button variant="primary">확정</Button><Button variant="danger">폐기</Button>
               <Button disabledReason="차이 1건이 남았습니다">검수 끝내기</Button><Button loading>보내는 중</Button>
               <IconButton icon={Link2} label="제9조 링크 복사" />
-              <Tooltip text="남은 조건 2개"><Button>툴팁 (포커스로도 열림)</Button></Tooltip>
+              <Tooltip text="확정본 첨부 · 책임자 승인이 남았습니다"><Button>확정 조건 보기</Button></Tooltip>
             </div>
           </Section>
 
@@ -121,20 +120,19 @@ export function Catalog() {
           <Section id="c-data" title="Steps · KpiCard · ProgressBar · Table · Pagination · Tabs">
             <Steps label="안건 단계" steps={['기안', '심의', '승인']} current={1} />
             <Steps label="회차 단계" steps={['안건 확정', 'CIO 1차 협의', 'CIO 2차 협의', '협의본 업로드', '발표 자료 마감', '회의', '시행 공지']} current={3} unavailable={[6]} />
-            <div className={s.grid4}>
-              <KpiCard label="상정 안건" value={9} unit="건" note="제정 6 · 개정 3" />
-              <KpiCard label="협의본 업로드" value="4/9" />
-              <KpiCard label="지연" value={3} unit="건" note="작성기한 경과" tone="danger" />
-              <KpiCard label="평균 진척률" value={78} unit="%" />
+            <div className={s.grid3}>
+              <KpiCard label="지연 안건" value={3} unit="건" note="작성기한이 지났고 진척 100% 미만" tone="danger" action={{ href: '#late', label: '지연 안건 보기' }} />
+              <KpiCard label="협의본 미업로드" value={5} unit="건" note="9건 중 4건 업로드" action={{ href: '#missing', label: '미업로드 안건 보기' }} />
+              <KpiCard label="상정 안건" value={9} unit="건" note="제정 6 · 개정 3" action={{ href: '#round', label: '회차 안건 전체' }} />
             </div>
             <Table caption="회차 안건" columns={[{ key: 'reg', label: '사규' }, { key: 'type', label: '유형' }, { key: 'due', label: '작성기한' }, { key: 'prog', label: '진척' }, { key: 'st', label: '상태' }]}
               rows={[
-                { id: '1', cells: { reg: '사규 분류 및 명칭 지침', type: <Badge axis="class">제정</Badge>, due: '2026-12-10', prog: <ProgressBar value={60} label="사규 분류 및 명칭 지침 진척" />, st: <Badge axis="ops" value="normal" /> } },
-                { id: '2', selected: true, cells: { reg: '지원사업비운영관리지침', type: <Badge axis="class">제정</Badge>, due: '2026-11-18', prog: <ProgressBar value={50} tone="late" label="지원사업비운영관리지침 진척" />, st: <Badge axis="ops" value="late">지연 9일</Badge> } },
-                { id: '3', cells: { reg: '윤리규정', type: <Badge axis="class">개정</Badge>, due: '2026-12-01', prog: <ProgressBar value={100} tone="done" label="윤리규정 진척" />, st: <Badge axis="ops" value="done">업로드 완료</Badge> } },
+                { id: '1', selected: true, cells: { reg: '사규 분류 및 명칭 지침', type: '제정', due: '2026-12-10', prog: <ProgressBar value={60} label="사규 분류 및 명칭 지침 진척" />, st: <Badge axis="ops" value="normal" /> } },
+                { id: '2', cells: { reg: '지원사업비운영관리지침', type: '제정', due: '2026-11-18', prog: <ProgressBar value={50} label="지원사업비운영관리지침 진척" />, st: <Badge axis="ops" value="late">지연 9일</Badge> } },
+                { id: '3', cells: { reg: '윤리규정', type: '개정', due: '2026-12-01', prog: <ProgressBar value={100} tone="done" label="윤리규정 진척" />, st: <Badge axis="ops" value="done">업로드 완료</Badge> } },
               ]} />
             <Pagination page={1} pages={3} summary="26건 중 1–9" hrefFor={(p) => `#p${p}`} />
-            <Tabs label="사규 보기" items={[{ id: 'b', label: '본문', panel: <p>본문 패널</p> }, { id: 'h', label: '판 이력', count: 3, panel: <p>판 이력 패널</p> }]} />
+            <Tabs label="사규 보기" items={[{ id: 'b', label: '본문', panel: <p>제1장 총칙부터 별표까지 16개 조</p> }, { id: 'h', label: '판 이력', count: 3, panel: <p>개정 2 · 2026-02-01 시행(현행), 개정 1 · 2025-03-01, 제정 · 2023-03-01</p> }]} />
           </Section>
 
           <Section id="c-article" title="Toc · ArticleBox · DiffText · CopyLink">
@@ -144,7 +142,7 @@ export function Catalog() {
                 <ArticleBox anchorId="a-8" no="제8조" title="식비" paragraphs={['국내 출장의 식비는 출장 일수에 따라 [별표 1]의 정액을 지급한다.']} />
                 <ArticleBox anchorId="a-9" no="제9조" title="숙박비" current change="modified" onCopyLink={() => {}} onPropose={() => {}} onCompare={() => {}}
                   paragraphs={['① 국내 출장의 숙박비는 [별표 1]의 지역별 기준 금액 이내에서 실비로 지급한다.', '② 제1항의 기준 금액을 넘는 숙박비는 출장 명령권자의 사전 승인을 받은 경우에 한하여 지급한다.']} />
-                <p>연차휴가는 사용일 <DiffDel>3일</DiffDel> 전까지 <DiffDel>서면으로</DiffDel> → <DiffIns>1영업일</DiffIns> 전까지 <DiffIns>전자결재로</DiffIns> 신청한다.</p>
+                <p>연차휴가는 사용일 <DiffDel>3일</DiffDel><DiffIns>1영업일</DiffIns> 전까지 <DiffDel>서면으로</DiffDel><DiffIns>전자결재로</DiffIns> 신청한다.</p>
                 <CopyLink url="https://example.invalid/r/S0001/a/9" target="제9조" />
               </div>
             </div>

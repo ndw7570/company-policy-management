@@ -1,16 +1,21 @@
 import { useId } from 'react'
 import s from './Data.module.css'
 
-type KpiProps = { label: string; value: number | string; unit?: string; note?: string; tone?: 'default' | 'danger' }
+type KpiProps = {
+  label: string; value: number | string; unit?: string; note?: string; tone?: 'default' | 'danger'
+  /** 숫자에서 바로 해당 목록으로. 숫자만 보여 주는 카드는 다음 행동이 없다(impeccable critique 2026-11-30) */
+  action?: { href: string; label: string }
+}
 
 // 가안 .kpi 그대로(라벨 12 · 숫자 26 굵게). 빨간 숫자는 라벨이 「지연」이라 색에만 기대지 않는다(00 G18)
-export function KpiCard({ label, value, unit, note, tone = 'default' }: KpiProps) {
+export function KpiCard({ label, value, unit, note, tone = 'default', action }: KpiProps) {
   const id = useId()
   return (
     <div role="group" aria-labelledby={id} className={s.kpi} data-tone={tone}>
       <small id={id}>{label}</small>
       <b className="num">{value}<span className={s.unit}>{unit}</span></b>
       {note && <small>{note}</small>}
+      {action && <a href={action.href} className={s.kpiAction}>{action.label}</a>}
     </div>
   )
 }
