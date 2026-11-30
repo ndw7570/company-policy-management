@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { color } from './tokens.ts'
+import { color, primitive } from './tokens.ts'
 
 // 03_접근성_점검.md 의 쌍. 토큰 값을 바꾸다 기준 아래로 내려가면 여기서 실패한다
 function lum(hex: string): number {
@@ -31,5 +31,17 @@ describe('색 대비 (WCAG 2.2 AA)', () => {
   })
   it.each(NON_TEXT)('경계 %s / %s ≥ 3', (fg, bg) => {
     expect(contrast(color[fg], color[bg])).toBeGreaterThanOrEqual(3)
+  })
+})
+
+type P = keyof typeof primitive
+// Badge.module.css 의 글자 / 면 쌍. 배지는 11px 이라 4.5:1 미만 금지
+const BADGE: [P, P][] = [
+  ['gray-700', 'bg'], ['green-text', 'green-bg'], ['blue-text', 'blue-bg'], ['red-text', 'red-bg'],
+  ['orange-700', 'orange-100'], ['indigo-text', 'indigo-bg'], ['amber-text', 'white'],
+]
+describe('배지 대비', () => {
+  it.each(BADGE)('%s / %s ≥ 4.5', (fg, bg) => {
+    expect(contrast(primitive[fg], primitive[bg])).toBeGreaterThanOrEqual(4.5)
   })
 })
