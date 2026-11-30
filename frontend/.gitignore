@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 토큰 생성물 — tokens.json 에서 npm run tokens 로 만든다
+src/design/tokens.css
+src/design/tokens.ts
