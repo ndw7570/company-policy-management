@@ -20,9 +20,9 @@ const css = [
   `  --font: ${t.font.family};`,
   ...Object.entries(t.radius).map(([n, v]) => `  --radius-${n}: ${v}px;`),
   ...Object.entries(t.shadow).map(([n, v]) => `  --shadow-${n}: ${v};`),
-  ...Object.entries(t.type).map(([n, [size, line, weight]]) => `  --type-${n}: ${weight} ${size}px/${line}px var(--font);`),
-  `  --nav-width: ${t.size['nav-width']}px;`,
-  `  --control-height: ${t.size['control-height']}px;`,
+  ...Object.entries(t.text).map(([n, [size, line, weight]]) => `  --text-${n}: ${weight} ${size}px/${line}px var(--font);`),
+  ...Object.entries(t.space).map(([n, v]) => `  --space-${n}: ${v}px;`),
+  ...Object.entries(t.size).map(([n, v]) => `  --${n}: ${v}px;`),
   '}',
   '',
 ].join('\n')

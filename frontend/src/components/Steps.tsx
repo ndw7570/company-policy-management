@@ -14,7 +14,7 @@ export function Steps({ label, steps, current, unavailable = [] }: Props) {
           const state = unavailable.includes(i) ? 'off' : i < current ? 'done' : i === current ? 'on' : 'todo'
           return (
             <li key={t} data-state={state} aria-current={state === 'on' ? 'step' : undefined}>
-              {state === 'done' && <><span aria-hidden="true">✓ </span><span className="sr-only">완료 </span></>}
+              {state === 'done' && <><span aria-hidden="true">✓</span><span className="sr-only">완료 </span></>}
               {t}
               {state === 'off' && <>{' '}<span className="sr-only">준비 중</span></>}
             </li>

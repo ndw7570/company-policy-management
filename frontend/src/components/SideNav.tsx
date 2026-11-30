@@ -20,13 +20,9 @@ export function SideNav({ menu, role, current, user }: Props) {
               {items.map((m) => (
                 <li key={m.href}>
                   <a href={m.href} className={s.m} aria-current={m.href === current ? 'page' : undefined}>
-                    <span>{m.label}</span>
-                    {m.count != null && (
-                      <>
-                        <span className={s.count} aria-hidden="true">{m.count}</span>
-                        <span className="sr-only">, {m.count}건</span>
-                      </>
-                    )}
+                    {/* 메뉴 줄이 flex 라 조각마다 띄어 읽힌다(「조문 검수 , 4건」) → 이름과 화면 밖 건수를 한 조각에 */}
+                    <span>{m.label}{m.count != null && <span className="sr-only">, {m.count}건</span>}</span>
+                    {m.count != null && <span className={s.count} aria-hidden="true">{m.count}</span>}
                   </a>
                 </li>
               ))}

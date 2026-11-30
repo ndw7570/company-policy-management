@@ -1,13 +1,17 @@
-/* 전역 기본값. 값은 tokens.css 의 변수만 쓴다 */
+/* 전역 기본값. 값은 tokens.css 의 변수만 쓴다(css-guard.test.ts 가 확인) */
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import './tokens.css';
+
+:root {
+  /* 조문 ①② 내어쓰기. 글자 크기에 비례해야 해서 간격 단계(px)가 아닌 em 으로 둔다 */
+  --indent-hang: 1.3em;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font: var(--type-body);
-  font-family: 'Pretendard Variable', var(--font);
+  font: var(--text-body);
   color: var(--color-text);
   background: var(--color-bg-app);
 }
@@ -26,7 +30,7 @@ img, svg { display: inline-block; vertical-align: middle; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* 가안 .hl 검색어 강조. 별도 부품 없이 mark 요소로 */
-mark { background: var(--highlight); color: var(--color-text); padding: 0 1px; }
+mark { background: var(--highlight); color: var(--color-text); padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

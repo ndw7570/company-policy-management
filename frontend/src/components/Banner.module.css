@@ -1,8 +1,8 @@
-/* 가안 .banner .w .e .i 면 · 테두리 그대로. 앞에 종류 아이콘(이름 있음)을 더했다(00 A10) */
+/* 가안 .banner .w .e .i 면 · 테두리 그대로. 글자 13 → 14(본문과 같은 단), 앞에 종류 아이콘(00 A10) */
 .banner {
-  display: flex; align-items: flex-start; gap: 8px; padding: 8px 12px; margin-bottom: 10px;
-  border-radius: var(--radius-banner); border: 1px solid var(--color-border);
-  background: var(--color-bg-subtle); font: var(--type-table); color: var(--color-text);
+  display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-3);
+  border-radius: var(--radius-card); border: 1px solid var(--color-border);
+  background: var(--color-bg-subtle); font: var(--text-body); color: var(--color-text);
 }
 .banner[data-tone='warn']  { background: #fffbeb; border-color: #fcd34d; }
 .banner[data-tone='error'] { background: #fef2f2; border-color: #fca5a5; }

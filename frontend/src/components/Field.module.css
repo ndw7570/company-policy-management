@@ -1,14 +1,14 @@
-/* 가안 label(12px 흐림) + input(반경 6 · 패딩 6/8). 테두리만 대비 기준 색으로(00 G6) */
-.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.label { font: var(--type-meta); color: var(--color-text-muted); }
+/* 라벨 12 · 입력 14 · 높이 32 — 옆 버튼과 같은 높이 · 같은 글자(05 §2 · §4) */
+.field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.label { font: var(--text-caption); color: var(--color-text-muted); }
 .req { color: var(--color-danger); }
 .control {
-  min-height: var(--control-height); padding: 6px 8px; width: 100%;
-  border: 1px solid var(--color-border-input); border-radius: var(--radius-input);
-  background: var(--color-bg-surface); font: var(--type-body);
+  height: var(--control-md); padding: 0 var(--space-2); width: 100%;
+  border: 1px solid var(--color-border-input); border-radius: var(--radius-control);
+  background: var(--color-bg-surface); font: var(--text-body);
 }
-textarea.control { resize: vertical; }
+textarea.control { height: auto; min-height: calc(var(--control-md) * 2); padding: var(--space-2); resize: vertical; }
 .control[aria-invalid='true'] { border-color: var(--color-danger); }
 .control:disabled, .control[readonly] { background: var(--color-bg-subtle); color: var(--color-text-muted); }
-.help { font: var(--type-meta); color: var(--color-text-muted); }
-.error { font: var(--type-meta); color: var(--color-danger); }
+.help { font: var(--text-caption); color: var(--color-text-muted); }
+.error { font: var(--text-caption); color: var(--color-danger); }
