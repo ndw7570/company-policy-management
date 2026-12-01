@@ -19,11 +19,11 @@ const TEXT: [C, C][] = [
   ['primary-text', 'primary-hover'], ['link', 'bg-surface'], ['link', 'current-article-bg'], ['selected-text', 'selected-bg'],
   ['danger', 'bg-surface'], ['danger', 'danger-hover-bg'], ['disabled-text', 'disabled-bg'], ['tooltip-text', 'tooltip-bg'],
   ['text', 'button-hover-bg'], ['text', 'button-pressed-bg'],
-  ['step-current-text', 'step-current-bg'], ['text', 'selected-bg'], ['text', 'current-article-bg'],
+  ['step-current-text', 'step-current-bg'], ['text', 'selected-bg'], ['text', 'current-article-bg'], ['nav-text', 'nav-active'],
 ]
 const NON_TEXT: [C, C][] = [
   ['border-input', 'bg-surface'], ['border-search', 'bg-surface'], ['focus', 'bg-surface'],
-  ['current-article-border', 'current-article-bg'], ['nav-active-bar', 'nav-active'],
+  ['current-article-border', 'current-article-bg'], ['nav-active-bar', 'nav-active'], ['focus', 'nav-bg'],
   ['focus', 'bg-app'], ['focus', 'selected-bg'],
 ]
 
@@ -39,7 +39,7 @@ describe('색 대비 (WCAG 2.2 AA)', () => {
 type P = keyof typeof primitive
 // Badge.module.css 의 글자 / 면 쌍. 배지는 11px 이라 4.5:1 미만 금지
 const BADGE: [P, P][] = [
-  ['gray-700', 'bg'], ['white', 'navy'], ['gray-700', 'white'], ['gray-500', 'white'], ['red-text', 'red-bg'], ['amber-text', 'white'],
+  ['gray-700', 'bg'], ['green-text', 'green-bg'], ['amber-text', 'amber-bg'], ['blue', 'blue-bg'], ['red-text', 'red-bg'], ['gray-600', 'white'],
 ]
 describe('배지 대비', () => {
   it.each(BADGE)('%s / %s ≥ 4.5', (fg, bg) => {

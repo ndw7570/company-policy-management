@@ -2,6 +2,10 @@
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import './tokens.css';
 
+/* v4 IXDE 글꼴 Pretendard GOV(IXDE dist 에서 복사, SIL OFL). 없는 글자는 Pretendard Variable 로 넘어간다 */
+@font-face { font-family: 'Pretendard GOV'; font-weight: 400; font-display: swap; src: url('./fonts/PretendardGOV-Regular.subset.woff2') format('woff2'); }
+@font-face { font-family: 'Pretendard GOV'; font-weight: 700; font-display: swap; src: url('./fonts/PretendardGOV-Bold.subset.woff2') format('woff2'); }
+
 :root {
   /* 조문 ①② 내어쓰기. 글자 크기에 비례해야 해서 간격 단계(px)가 아닌 em 으로 둔다 */
   --indent-hang: 1.3em;

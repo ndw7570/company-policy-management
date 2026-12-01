@@ -1,6 +1,9 @@
 .page { padding: 0; }
-.section { padding: var(--space-6) 0; border-top: 1px solid var(--color-border); }
-.section:first-of-type { border-top: 0; }
+/* v4 IXDE: 구획마다 흰 패널(선 · 반경 12)을 캔버스 위에 쌓는다 */
+.section { padding: var(--space-6); margin-top: var(--space-4); background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+.crumb { display: flex; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.crumb li + li::before { content: '/'; margin-right: var(--space-2); color: var(--color-border-input); }
+.crumb [aria-current] { color: var(--color-text); font: var(--text-body-strong); }
 .h2 { font: var(--text-heading); margin: 0 0 var(--space-3); }
 .row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-bottom: var(--space-2); }
 .k { width: 64px; font: var(--text-caption); color: var(--color-text-muted); }
@@ -13,6 +16,7 @@
 
 /* 좁은 화면: 격자를 한 줄로. 600 = 3단 격자 한 칸이 180px 아래로 줄어 글자가 꺾이기 시작하는 폭 */
 @media (max-width: 599px) {
+  .section { padding: var(--space-3); }
   .grid3, .grid4, .topics, .article { grid-template-columns: minmax(0, 1fr); }
   .k { width: 100%; }
 }

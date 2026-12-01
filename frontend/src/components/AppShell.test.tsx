@@ -56,6 +56,11 @@ describe('SideNav 좁은 화면', () => {
 })
 
 describe('AppShell', () => {
+  it('헤더를 넘기면 banner 랜드마크로 그린다(IXDE Shell = GNB + Header)', async () => {
+    const { container } = render(<AppShell nav={<nav aria-label="주 메뉴"><a href="#x">홈</a></nav>} header={<span>관리</span>}><h1>홈</h1></AppShell>)
+    expect(screen.getByRole('banner')).toHaveTextContent('관리')
+    await expectNoA11yViolations(container)
+  })
   it('「본문으로 건너뛰기」가 첫 탭에 잡히고 본문으로 간다', async () => {
     const { container } = render(<AppShell nav={<nav aria-label="주 메뉴"><a href="#x">홈</a></nav>}><h1>홈</h1></AppShell>)
     await userEvent.tab()

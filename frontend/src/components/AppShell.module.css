@@ -1,13 +1,15 @@
-/* 가안 .app 은 회색 바탕 위에 뜬 카드(반경 · 그림자)였다 → 안쪽 카드가 전부 「카드 안 카드」가 된다(audit 2026-12-01).
-   화면 전체를 채우는 판으로 두고, 메뉴와 본문은 면 색 차이로만 가른다 */
-.app { display: flex; background: var(--color-bg-surface); min-height: 100vh; position: relative; }
-.main { flex: 1; padding: var(--space-6); overflow: auto; min-width: 0; }
+/* v4 IXDE Shell: 연회색 캔버스(gray-5) 위에 GNB 판이 뜨고, 오른쪽은 흰 헤더(52) + 본문 */
+.app { display: flex; background: var(--color-bg-app); min-height: 100vh; position: relative; }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.header { display: flex; align-items: center; gap: var(--space-3); min-height: var(--header-height); padding: 0 var(--space-6); margin: var(--space-4) var(--space-4) 0; background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); font: var(--text-body); color: var(--color-text-muted); }
+.main { flex: 1; padding: var(--space-4); overflow: auto; min-width: 0; }
 .main:focus { outline: none; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 10; background: var(--white); color: var(--ink); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); }
 .skip:focus { left: 8px; }
 
-/* 좁은 화면: 메뉴가 위로 올라가 세로로 쌓이고 본문 여백을 줄인다 */
+/* 좁은 화면: 메뉴가 위로 올라가 세로로 쌓인다 */
 @media (max-width: 899px) {
   .app { flex-direction: column; }
-  .main { padding: var(--space-4); }
+  .header { margin: var(--space-2) var(--space-2) 0; padding: 0 var(--space-3); }
+  .main { padding: var(--space-2); }
 }

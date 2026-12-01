@@ -61,7 +61,10 @@ export function Catalog() {
   return (
     <ToastProvider>
       <div className={s.page}>
-        <AppShell nav={<SideNav menu={MENU} role="L" current="#review" user={{ name: '시연', roleLabel: '법무' }} />}>
+        <AppShell
+          nav={<SideNav menu={MENU} role="L" current="#review" user={{ name: '시연', roleLabel: '법무' }} />}
+          header={<nav aria-label="현재 위치"><ol className={s.crumb}><li>관리</li><li aria-current="page">디자인 부품 카탈로그</li></ol></nav>}
+        >
           <PageHeader title="디자인 부품 카탈로그" meta={<MetaLine items={['부품 31', '2026-11-30']} />} />
 
           <Section id="c-btn" title="Button · IconButton">
