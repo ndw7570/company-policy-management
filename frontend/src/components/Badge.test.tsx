@@ -7,8 +7,8 @@ const tone = (el: HTMLElement) => el.getAttribute('data-tone')
 
 describe('Badge — 축별 색 (01_토큰 §2)', () => {
   it.each([
-    ['draft', '초안', 'gray'], ['review', '심의', 'out'], ['approved', '확정', 'solid'],
-    ['discarded', '폐기', 'gray'], ['unreviewed', '검수 전', 'pend'], ['noBody', '본문 없음', 'dash'],
+    ['draft', '초안', 'gray'], ['review', '심의', 'info'], ['approved', '확정', 'success'],
+    ['discarded', '폐기', 'gray'], ['unreviewed', '검수 전', 'warning'], ['noBody', '본문 없음', 'out'],
   ] as const)('판 상태 %s → %s · %s', (value, label, t) => {
     render(<Badge axis="revision" value={value} />)
     const el = screen.getByText(label).closest('[data-tone]') as HTMLElement
@@ -25,13 +25,13 @@ describe('Badge — 축별 색 (01_토큰 §2)', () => {
     expect(screen.getByText('폐기').closest('[data-tone]')).toHaveAttribute('data-strike', 'true')
   })
 
-  it.each([['added', '신설', 'out'], ['modified', '변경', 'gray'], ['deleted', '삭제', 'red'], ['rewritten', '전부개정', 'solid']] as const)(
+  it.each([['added', '신설', 'success'], ['modified', '변경', 'warning'], ['deleted', '삭제', 'red'], ['rewritten', '전부개정', 'info']] as const)(
     '변경 %s → %s · %s', (value, label, t) => {
       render(<Badge axis="change" value={value} />)
       expect(tone(screen.getByText(label))).toBe(t)
     })
 
-  it.each([['normal', '정상', 'gray'], ['running', '진행', 'out'], ['late', '지연', 'red'], ['done', '완료', 'gray'], ['failed', '실패', 'red'], ['recess', '휴회', 'gray']] as const)(
+  it.each([['normal', '정상', 'gray'], ['running', '진행', 'info'], ['late', '지연', 'red'], ['done', '완료', 'success'], ['failed', '실패', 'red'], ['recess', '휴회', 'gray']] as const)(
     '운영 %s → %s · %s', (value, label, t) => {
       render(<Badge axis="ops" value={value} />)
       expect(tone(screen.getByText(label))).toBe(t)
