@@ -5,8 +5,8 @@
   background: var(--color-bg-subtle); font: var(--text-body); color: var(--color-text);
 }
 .banner > svg { flex: none; color: var(--color-text-muted); }
-.banner[data-tone='warn'] > svg  { color: var(--amber-text); }
-.banner[data-tone='error'] { border-color: var(--red-text); }
-.banner[data-tone='error'] > svg { color: var(--red-text); }
+.banner[data-tone='warn'] > svg  { color: var(--warning-60); }
+.banner[data-tone='error'] { border-color: var(--danger-60); }
+.banner[data-tone='error'] > svg { color: var(--danger-60); }
 .body { flex: 1; min-width: 0; }
 .action { flex: none; }

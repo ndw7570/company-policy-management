@@ -24,7 +24,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* 브라우저 기본 모양도 팔레트에서: 선택 영역 · 입력 커서 · 체크 · 라디오 */
 ::selection { background: var(--color-selected-bg); color: var(--color-selected-text); }
 input, textarea { caret-color: var(--color-focus); }
-:root { accent-color: var(--ink); }
+:root { accent-color: var(--gray-90); }
 a { color: var(--color-link); text-underline-offset: 3px; }
 img, svg { display: inline-block; vertical-align: middle; }
 
@@ -39,7 +39,7 @@ img, svg { display: inline-block; vertical-align: middle; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* 가안 .hl 검색어 강조. 별도 부품 없이 mark 요소로 */
-mark { background: var(--highlight); color: var(--color-text); padding: 0; }
+mark { background: var(--warning-10); color: var(--color-text); padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
