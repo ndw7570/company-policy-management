@@ -1,7 +1,8 @@
 .wrap { margin-bottom: var(--space-4); }
 .back { font: var(--text-caption); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-1); margin-bottom: var(--space-1); }
 .hd { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
-.title { margin: 0; font: var(--text-title); }
+/* 페이지 제목은 IXDE heading-medium(24): 구획 제목(19)보다 한 단 위라야 위계가 보인다(critique 2026-12-01) */
+.title { margin: 0; font: var(--text-display); }
 .sp { flex: 1; }
 .actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 .meta { margin: var(--space-1) 0 0; font: var(--text-caption); color: var(--color-text-muted); }

@@ -20,6 +20,8 @@ body {
   background: var(--color-bg-app);
 }
 button, input, select, textarea { font: inherit; color: inherit; }
+/* 좁은 화면에서 제목 둘째 줄에 한두 글자만 남지 않게 */
+h1, h2, h3 { text-wrap: balance; }
 
 /* 브라우저 기본 모양도 팔레트에서: 선택 영역 · 입력 커서 · 체크 · 라디오 */
 ::selection { background: var(--color-selected-bg); color: var(--color-selected-text); }

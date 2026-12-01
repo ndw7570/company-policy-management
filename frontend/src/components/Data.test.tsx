@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Table } from './Table'
 import { Pagination } from './Pagination'
@@ -37,6 +37,21 @@ describe('Table', () => {
     expect(region).toHaveAttribute('tabindex', '0')
     expect(region).toContainElement(screen.getByRole('table'))
     await expectNoA11yViolations(container)
+  })
+  it('옆으로 더 볼 내용이 있으면 그쪽 가장자리에 신호를 켠다(critique 2026-12-01: 390px 에서 상태 열이 말없이 잘림)', () => {
+    render(<Table caption="사규 목록" columns={cols} rows={rows} />)
+    const region = screen.getByRole('region', { name: '사규 목록' })
+    const wrap = region.parentElement!
+    Object.defineProperty(region, 'scrollWidth', { configurable: true, value: 800 })
+    Object.defineProperty(region, 'clientWidth', { configurable: true, value: 300 })
+    region.scrollLeft = 0
+    fireEvent.scroll(region)
+    expect(wrap).toHaveAttribute('data-more-right', 'true')
+    expect(wrap).toHaveAttribute('data-more-left', 'false')
+    region.scrollLeft = 500
+    fireEvent.scroll(region)
+    expect(wrap).toHaveAttribute('data-more-right', 'false')
+    expect(wrap).toHaveAttribute('data-more-left', 'true')
   })
   it('신구 대조용 남색 머리 변형', () => {
     render(<Table caption="x" columns={cols} rows={rows} variant="ink" />)

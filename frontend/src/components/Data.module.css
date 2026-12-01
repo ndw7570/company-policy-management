@@ -1,6 +1,12 @@
 /* ── Table: 가안 표. 글자 13 → 14(본문과 같은 단), 칸 안쪽 8 ── */
 /* 표는 내용 폭 아래로 줄지 않는다: 칸을 짜부라뜨리는 대신 이 상자만 가로로 스크롤 */
 .tableScroll { overflow-x: auto; }
+/* 잘린 쪽 가장자리 그림자: 옆으로 더 있다는 신호(Table.tsx 가 data-more-* 를 켠다) */
+.tableWrap { position: relative; }
+.tableWrap::before, .tableWrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: var(--space-4); pointer-events: none; opacity: 0; transition: opacity 120ms ease-out; }
+.tableWrap::before { left: 0; background: linear-gradient(to right, var(--color-scroll-shade), transparent); }
+.tableWrap::after { right: 0; background: linear-gradient(to left, var(--color-scroll-shade), transparent); }
+.tableWrap[data-more-left='true']::before, .tableWrap[data-more-right='true']::after { opacity: 1; }
 .tableScroll > .table { min-width: max-content; }
 .table { width: 100%; border-collapse: collapse; font: var(--text-body); background: var(--color-bg-surface); }
 .table th, .table td { border-bottom: 1px solid var(--color-border); padding: var(--space-2); text-align: left; vertical-align: middle; }
@@ -38,7 +44,8 @@
 .bar { flex: 1; height: var(--progress-height); background: var(--gray-20); border-radius: var(--radius-pill); overflow: hidden; min-width: 60px; }
 .bar i { display: block; height: 100%; background: var(--gray-70); }
 .bar i[data-tone='late'] { background: var(--danger-50); }
-.bar i[data-tone='done'] { background: var(--gray-90); }
+/* 완료는 IXDE success: 진행 중(진회색)과 색으로도 갈린다 */
+.bar i[data-tone='done'] { background: var(--success-60); }
 
 /* ── ConditionList: 가안 .chk .ok .ng ── */
 .chk { list-style: none; margin: 0; padding: 0; }

@@ -107,7 +107,7 @@ export function Catalog() {
           <Section id="c-feedback" title="Banner · Card · ConditionList · 대화상자 · 토스트">
             <Banner tone="info">정본: 확정 판(개정 2) · 확정본 PDF는 승인 문서</Banner>
             <Banner tone="warn" action={<a href="#diff">현행과 대조</a>}>수정안이 심의 중입니다 · 안건 2026-12-03</Banner>
-            <Banner tone="error">확정할 수 없습니다. 검수에서 불일치 1건이 남았습니다.</Banner>
+            <Banner tone="error" action={<a href="#review-diff">불일치 보기</a>}>확정할 수 없습니다. 검수에서 불일치 1건이 남았습니다.</Banner>
             <div className={s.grid3}>
               <Card title="확정 조건" headingLevel={3}>
                 <ConditionList items={[{ state: 'ok', text: '검수 일치 (차이 0)' }, { state: 'fail', text: '확정본 첨부', hint: '확정본 링크를 붙여 넣으세요' }, { state: 'wait', text: '책임자 승인' }]} />
@@ -131,7 +131,7 @@ export function Catalog() {
             <Table caption="회차 안건" columns={[{ key: 'reg', label: '사규' }, { key: 'type', label: '유형' }, { key: 'due', label: '작성기한' }, { key: 'prog', label: '진척' }, { key: 'st', label: '상태' }]}
               rows={[
                 { id: '1', selected: true, cells: { reg: '사규 분류 및 명칭 지침', type: '제정', due: '2026-12-10', prog: <ProgressBar value={60} label="사규 분류 및 명칭 지침 진척" />, st: <Badge axis="ops" value="normal" /> } },
-                { id: '2', cells: { reg: '지원사업비운영관리지침', type: '제정', due: '2026-11-18', prog: <ProgressBar value={50} label="지원사업비운영관리지침 진척" />, st: <Badge axis="ops" value="late">지연 9일</Badge> } },
+                { id: '2', cells: { reg: '지원사업비운영관리지침', type: '제정', due: '2026-11-18', prog: <ProgressBar value={50} tone="late" label="지원사업비운영관리지침 진척" />, st: <Badge axis="ops" value="late">지연 9일</Badge> } },
                 { id: '3', cells: { reg: '윤리규정', type: '개정', due: '2026-12-01', prog: <ProgressBar value={100} tone="done" label="윤리규정 진척" />, st: <Badge axis="ops" value="done">업로드 완료</Badge> } },
               ]} />
             <Pagination page={1} pages={3} summary="26건 중 1–9" hrefFor={(p) => `#p${p}`} />
