@@ -94,3 +94,22 @@
     @apply font-sans;
     }
 }
+/* 모션 토큰 적용 (DESIGN.md §5): shadcn 부품의 기본 duration-100 · tw-animate 기본값을 우리 토큰으로 덮는다.
+   레이어 밖이라 utilities 를 이긴다. 한 대상에 모션 하나: 전환과 애니메이션을 같은 요소에 겹치지 않는다 */
+[data-slot="alert-dialog-content"], [data-slot="alert-dialog-overlay"], [data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"],
+[data-slot="tooltip-content"], [data-slot="accordion-content"] {
+  animation-duration: var(--motion-basic);
+  animation-timing-function: var(--ease-out);
+}
+[data-slot="button"], [data-slot="badge"], [data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="switch"], [data-slot="switch-thumb"],
+[data-slot="tabs-trigger"], [data-slot="input"], [data-slot="textarea"], [data-slot="native-select"], [data-slot="pagination-link"],
+[data-slot="dropdown-menu-item"], [data-slot="accordion-trigger"], [data-slot="accordion-trigger-icon"], [data-slot="table-row"] {
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--ease-out);
+}
+/* 스위치 손잡이와 체크 표시는 「손맛」: 스프링 */
+[data-slot="switch-thumb"], [data-slot="checkbox-indicator"], [data-slot="radio-group-indicator"] {
+  transition-timing-function: var(--ease-spring-quick);
+}
+/* 불러오는 중 깜빡임은 느리게(gentle × 4) · 선형: 주의를 끌지 않는다 */
+[data-slot="skeleton"] { animation-duration: calc(var(--motion-gentle) * 4); animation-timing-function: var(--ease-in-out); }
