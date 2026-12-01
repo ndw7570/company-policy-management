@@ -1,7 +1,10 @@
 /* 가안 .side: 폭 200. v3 에서 짙은 남색 면 → 밝은 종이 면(화면에서 가장 큰 색 덩어리라 템플릿 인상을 가장 많이 만든다). 현재 = 흰 면 + 주황 막대 */
 .side { width: var(--nav-width); background: var(--color-nav-bg); color: var(--color-nav-text); padding: var(--space-4) var(--space-2); display: flex; flex-direction: column; flex: none; }
 .side :focus-visible { outline-color: var(--color-focus); }
-.logo { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text); font: var(--text-body-strong); margin: 0 var(--space-2) var(--space-4); }
+.head { margin: 0 var(--space-2) var(--space-4); }
+.logo { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text); font: var(--text-body-strong); }
+.body { display: flex; flex-direction: column; flex: 1; }
+.toggle { display: none; }
 .logo i { background: var(--orange); color: var(--ink); font: var(--text-caption-strong); font-style: normal; border-radius: var(--radius-control); padding: 0 var(--space-1); }
 .grp { font: var(--text-caption); color: var(--color-nav-group); margin: var(--space-3) var(--space-2) var(--space-1); }
 .list { list-style: none; margin: 0; padding: 0; }
@@ -12,3 +15,18 @@
 .count { display: inline-flex; align-items: center; height: var(--badge-height); background: var(--navy); color: var(--white); border-radius: var(--radius-pill); padding: 0 var(--space-2); font: var(--text-caption-strong); }
 .me { margin-top: auto; border-top: 1px solid var(--color-border); padding: var(--space-3) var(--space-2) 0; font: var(--text-caption); color: var(--color-text); }
 .me span { display: block; color: var(--color-nav-text); }
+
+/* 좁은 화면: 메뉴를 위쪽 한 줄(로고 + 「메뉴」 버튼)로 접는다. 900px = 메뉴 200 + 본문이 표 · 3단 격자를 담을 최소 폭 */
+@media (max-width: 899px) {
+  .side { width: auto; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: 0; }
+  .toggle { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-lg); padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-bg-surface); color: var(--color-text); font: var(--text-body-strong); cursor: pointer; }
+  .where { font: var(--text-body); color: var(--color-text-muted); }
+  .body[data-open='false'] { display: none; }
+  .body { padding: var(--space-2) 0; }
+  .me { margin-top: var(--space-3); }
+}
+/* 손가락 입력: 메뉴 줄을 48 로(WCAG 2.5.8 은 24 지만 엄지로 누르는 메뉴는 넉넉히) */
+@media (pointer: coarse) {
+  .m { height: var(--control-lg); }
+}

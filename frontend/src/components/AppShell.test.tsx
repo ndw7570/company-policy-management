@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { AppShell } from './AppShell'
@@ -28,9 +28,30 @@ describe('SideNav', () => {
   })
   it('키보드로 닿는 링크다(가안은 div)', async () => {
     const { container } = render(<SideNav menu={MENU} role="L" current="#home" user={{ name: '시연', roleLabel: '법무' }} />)
+    // 넓은 화면(jsdom 기본 폭)에서는 「메뉴」 버튼이 숨어 첫 탭이 바로 첫 링크
     await userEvent.tab()
     expect(screen.getByRole('link', { name: '홈' })).toHaveFocus()
     await expectNoA11yViolations(container)
+  })
+})
+
+describe('SideNav 좁은 화면', () => {
+  it('「메뉴」 버튼이 목록을 펼치고 접으며 상태를 aria-expanded 로 알린다', async () => {
+    const { container } = render(<SideNav menu={MENU} role="L" current="#review" user={{ name: '시연', roleLabel: '법무' }} />)
+    // jsdom 은 넓은 화면으로 그려 버튼이 CSS 로 숨어 있다(숨은 요소는 이름도 비어 계산됨) → hidden 포함, 이름 없이 찾는다
+    const btn = screen.getByRole('button', { hidden: true })
+    expect(btn).toHaveTextContent('메뉴')
+    expect(btn).toHaveAttribute('aria-expanded', 'false')
+    const body = document.getElementById(btn.getAttribute('aria-controls')!)
+    expect(body).toHaveAttribute('data-open', 'false')
+    fireEvent.click(btn)
+    expect(btn).toHaveAttribute('aria-expanded', 'true')
+    expect(body).toHaveAttribute('data-open', 'true')
+    await expectNoA11yViolations(container)
+  })
+  it('접힌 상태에서도 지금 어느 메뉴인지 버튼 옆에 보인다', () => {
+    render(<SideNav menu={MENU} role="L" current="#review" user={{ name: '시연', roleLabel: '법무' }} />)
+    expect(screen.getByRole('button', { hidden: true })).toHaveTextContent('조문 검수')
   })
 })
 

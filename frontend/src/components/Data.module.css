@@ -1,4 +1,7 @@
 /* ── Table: 가안 표. 글자 13 → 14(본문과 같은 단), 칸 안쪽 8 ── */
+/* 표는 내용 폭 아래로 줄지 않는다: 칸을 짜부라뜨리는 대신 이 상자만 가로로 스크롤 */
+.tableScroll { overflow-x: auto; }
+.tableScroll > .table { min-width: max-content; }
 .table { width: 100%; border-collapse: collapse; font: var(--text-body); background: var(--color-bg-surface); }
 .table th, .table td { border-bottom: 1px solid var(--color-border); padding: var(--space-2); text-align: left; vertical-align: middle; }
 .table th { background: var(--color-bg-subtle); color: var(--gray-700); font: var(--text-body-strong); }
@@ -15,8 +18,8 @@
 .pager a[aria-current='page'] { background: var(--color-text); color: var(--white); font: var(--text-body-strong); }
 
 /* ── Steps: 가안 .steps 칸, 높이 32 ── */
-.steps { display: flex; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
-.steps li { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-control); background: var(--bg); font: var(--text-caption); color: var(--color-text); text-align: center; }
+.steps { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.steps li { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: var(--control-md); padding: 0 var(--space-2); border-radius: var(--radius-control); background: var(--bg); font: var(--text-caption); color: var(--color-text); text-align: center; white-space: nowrap; }
 .steps li[data-state='done'] { background: var(--color-bg-surface); box-shadow: inset 0 0 0 1px var(--color-border); color: var(--color-text-muted); }
 /* 「지금 위치」는 남색: 주황은 「할 일(주 버튼)」에만 쓴다 */
 .steps li[data-state='on'] { background: var(--color-step-current-bg); color: var(--color-step-current-text); font: var(--text-caption-strong); }
@@ -45,3 +48,7 @@
 .chk li[data-state='fail'] .mark { color: var(--red-text); }
 .chk li[data-state='wait'] .mark { color: var(--color-text-muted); }
 .hint { display: block; font: var(--text-caption); color: var(--color-text-muted); }
+
+@media (pointer: coarse) {
+  .pager a { min-width: var(--control-lg); height: var(--control-lg); }
+}

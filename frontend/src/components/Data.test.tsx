@@ -31,6 +31,13 @@ describe('Table', () => {
     render(<Table caption="x" columns={cols} rows={rows} />)
     expect(screen.getByRole('row', { name: /연차및휴가관리규정/ })).toHaveAttribute('aria-selected', 'true')
   })
+  it('좁은 화면에서는 표만 가로로 스크롤되고, 그 영역은 키보드로 닿는다(WCAG 1.4.10 · 2.1.1)', async () => {
+    const { container } = render(<Table caption="사규 목록" columns={cols} rows={rows} />)
+    const region = screen.getByRole('region', { name: '사규 목록' })
+    expect(region).toHaveAttribute('tabindex', '0')
+    expect(region).toContainElement(screen.getByRole('table'))
+    await expectNoA11yViolations(container)
+  })
   it('신구 대조용 남색 머리 변형', () => {
     render(<Table caption="x" columns={cols} rows={rows} variant="ink" />)
     expect(screen.getByRole('table')).toHaveAttribute('data-variant', 'ink')
