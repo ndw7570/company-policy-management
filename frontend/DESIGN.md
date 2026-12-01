@@ -97,6 +97,49 @@ API 는 하이브리드: 단순한 경우는 우리 래퍼(`Button` `Field` `Bad
 
 ○ 는 shadcn 기본 스타일에 맡긴 상태라 시각 검수가 남아 있다. ✗ 는 조합으로 만들 수 있으나 전용 모양이 없다.
 
+### 6.1 버튼 정의
+
+크기 3단. 한 줄에 놓이는 입력 · 선택과 높이를 맞추는 것이 기준이다.
+
+| 크기 | 높이 | 글자 | 가로 여백 | 아이콘 | 쓰는 곳 |
+|---|---|---|---|---|---|
+| `sm` | 24 (`--control-sm`) | caption 13 | 8 | 14 | 표 행 안 · 배지 옆 · 인라인 필터 |
+| `md` (기본) | 32 (`--control-md`) | body 15 | 10 | 16 | 폼 · 도구줄 · 카드. 입력과 같은 줄 |
+| `lg` | 48 (`--control-lg`) | body-strong 15 | 16 | 20 | 화면 끝 주 동작(확정 · 제출) · 터치 환경은 모든 버튼이 자동으로 48 |
+
+변형 3종과 상태. 값은 3층 토큰 `--c-button-*`.
+
+| 상태 | default(테두리형) | primary(주황 채움) | danger(빨강 테두리) |
+|---|---|---|---|
+| 기본 | 흰 면 · `border` · 글자 text | `fill-primary` · 글자 `text-primary`(먹, 흰 글자는 2.4:1 미달) · 굵게 | 흰 면 · `text-danger` 테두리 · 글자 |
+| 올림(hover) | 면 `button-hover-bg`(gray-5) | `fill-primary-hover`(orange-60) | 면 `fill-danger-hover`(danger-5) |
+| 누름(active) | 면 `button-pressed-bg`(gray-10), 1px 아래로 | 같은 면 + 안쪽 그림자 | 면 danger-5 |
+| 포커스 | 주황 2px 링 + 간격 2px(전역) | 같음 | 같음 |
+| 비활성 | `fill-disabled` 면 · `text-disabled` 글자 · 옆에 이유 글자 · 포커스 가능(aria-disabled) | 같음 | 같음 |
+| 처리 중 | aria-busy · 커서 progress · 다시 누를 수 없음 | 같음 | 같음 |
+
+배치 규칙
+- 한 화면에 primary 는 1개. 두 번째 주 동작이 생기면 하나를 default 로 내린다.
+- danger 는 primary 바로 옆에 두지 않는다(간격 16 이상 또는 반대편).
+- 아이콘만 있는 버튼(`IconButton`)은 정사각이고 이름(`label`)이 필수다. 마우스 사용자에겐 `title` 로 보인다.
+- 글자는 동사로 끝난다: 「확정」 「검수 끝내기」 「보내기」. 「확인」 「예」 같은 빈 말은 쓰지 않는다.
+
+### 6.2 다른 부품의 상태 정의
+
+| 부품 | 기본 | 올림 | 켜짐 · 선택 · 현재 | 포커스 | 비활성 · 오류 |
+|---|---|---|---|---|---|
+| Field(입력) | 테두리 `border-input`(gray-40) | 없음 | - | 주황 링 | 비활성: 면 bg-subtle · 글자 muted. 오류: 테두리 `danger` + 아래 오류 글자(aria-describedby) |
+| Checkbox · Radio · Switch | 테두리 gray-40 · 흰 면 | 없음 | 면 gray-90 · 표시 흰색(스프링 전환) | 주황 링 | 50% 투명 |
+| Tabs | 글자 muted | 글자 text | 글자 text 굵게 + 밑줄 orange-70 2px | 주황 링 | - |
+| Table 행 | 흰 면 | 면 `row-hover-fill`(gray-5) | 면 `row-selected-fill`(gray-10) + 굵게 | 스크롤 영역에 링 | - |
+| SideNav 항목 | 글자 nav-text | 면 `nav-fill-active` · 글자 strong | 면 fill-active · 글자 strong 굵게(옆 막대 없음) | 주황 링 | - |
+| Link | info-60 + 밑줄(3px 아래) | 같은 색(밑줄이 이미 구분) | 방문: 구분 안 함(업무 도구) | 주황 링 | - |
+| Badge | 흰 면 · gray-20 선 · gray-70 글자 · 상태 점 | - | - | - | 폐기: 취소선 |
+| Card · Tile | 선 gray-20 · 흰 면 | Tile: 선 gray-40 | 강조: 선 current-article-border | Tile: 주황 링 | - |
+| Toc 항목 | 글자 text | 면 row-hover | 면 current-bg(gray-10) + 굵게 | 주황 링 | - |
+
+공통: 포커스는 늘 전역 `:focus-visible` 한 가지다(주황 2px + 간격 2px). 부품이 따로 포커스 모양을 만들지 않는다. 올림 · 누름 전환은 `--motion-quick` `--ease-out`.
+
 아직 없는 부품(필요해지는 화면이 나올 때 만든다): Popover, DatePicker, FileUpload, Sheet(서랍), SegmentedControl, Avatar, Breadcrumb 부품(지금은 헤더 안 마크업), Command(단축 검색), DataGrid(정렬 · 필터 · 일괄 선택).
 
 ## 7. 왼쪽 메뉴와 화면 틀

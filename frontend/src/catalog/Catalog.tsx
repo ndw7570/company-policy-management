@@ -85,6 +85,11 @@ export function Catalog() {
             <div className={s.row}>
               <Button>기본</Button><Button variant="primary">확정</Button><Button variant="danger">폐기</Button>
               <Button disabledReason="차이 1건이 남았습니다">검수 끝내기</Button><Button loading>보내는 중</Button>
+            </div>
+            <div className={s.row}>
+              <span className={s.k}>크기</span>
+              <Button size="sm">작게 24</Button><Button>기본 32</Button><Button size="lg" variant="primary">크게 48</Button>
+              <IconButton icon={Link2} label="링크 복사" size="sm" /><IconButton icon={Link2} label="링크 복사" /><IconButton icon={Link2} label="링크 복사" size="lg" />
               <IconButton icon={Link2} label="제9조 링크 복사" />
               <Tooltip text="확정본 첨부 · 책임자 승인이 남았습니다"><Button>확정 조건 보기</Button></Tooltip>
             </div>

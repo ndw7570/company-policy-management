@@ -48,3 +48,14 @@ describe('Button', () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 })
+
+// DESIGN.md §6.1: 크기 3단은 data-size 로 드러나고, lg 는 shadcn 36 이 아니라 우리 48(control-lg) 이다
+describe('Button 크기', () => {
+  it('기본은 md, sm · lg 를 고를 수 있다', () => {
+    render(<><Button>기본</Button><Button size="sm">작게</Button><Button size="lg">크게</Button></>)
+    expect(screen.getByRole('button', { name: '기본' })).toHaveAttribute('data-size', 'md')
+    expect(screen.getByRole('button', { name: '작게' })).toHaveAttribute('data-size', 'sm')
+    expect(screen.getByRole('button', { name: '크게' })).toHaveAttribute('data-size', 'lg')
+    expect(screen.getByRole('button', { name: '크게' }).className).toContain('--control-lg')
+  })
+})
