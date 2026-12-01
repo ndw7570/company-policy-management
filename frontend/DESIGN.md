@@ -94,6 +94,9 @@ API 는 하이브리드: 단순한 경우는 우리 래퍼(`Button` `Field` `Bad
 | Tile · TopicColumn | ● | ○ | - | ● | - | - | ● 조문 없음 | - | |
 | SideNav | ● | ● | - | ● | - | - | - | - | 접기 레일 · 모바일 접기 |
 | Switch · Skeleton · ActionMenu · Accordion · EmptyState | ● | ○ | - | ● | ○ | ● | - | ● | v8 추가 |
+| Popover | ● | - | - | ● 복귀 | - | - | - | - | 제목 = 이름. 되돌릴 수 없는 일은 대화상자 |
+| DatePicker | ● | ○ | ● 고른 날 | ● | ○ | - | ● | - | 한국어 달력(date-fns ko), 글자 입력 없음 |
+| Table 정렬 · 일괄 선택 | ● | ● | ● aria-sort · 선택 행 | ● | - | - | - | - | 머리 버튼, 전체 선택(indeterminate), 「n건 선택」 도구줄 |
 
 ○ 는 shadcn 기본 스타일에 맡긴 상태라 시각 검수가 남아 있다. ✗ 는 조합으로 만들 수 있으나 전용 모양이 없다.
 
@@ -140,7 +143,7 @@ API 는 하이브리드: 단순한 경우는 우리 래퍼(`Button` `Field` `Bad
 
 공통: 포커스는 늘 전역 `:focus-visible` 한 가지다(주황 2px + 간격 2px). 부품이 따로 포커스 모양을 만들지 않는다. 올림 · 누름 전환은 `--motion-quick` `--ease-out`.
 
-아직 없는 부품(필요해지는 화면이 나올 때 만든다): Popover, DatePicker, FileUpload, Sheet(서랍), SegmentedControl, Avatar, Breadcrumb 부품(지금은 헤더 안 마크업), Command(단축 검색), DataGrid(정렬 · 필터 · 일괄 선택).
+아직 없는 부품(필요해지는 화면이 나올 때 만든다): FileUpload, Sheet(서랍), SegmentedControl, Avatar, Breadcrumb 부품(지금은 헤더 안 마크업), Command(단축 검색), 표 필터(지금은 Popover + Checkbox 조합), 날짜 범위 선택.
 
 ## 7. 왼쪽 메뉴와 화면 틀
 

@@ -28,6 +28,9 @@ import { Tooltip } from '../components/Tooltip'
 import { useToast } from '../components/useToast'
 import { Copy, Link2, Trash2 } from 'lucide-react'
 import { Accordion } from '../components/Accordion'
+import { DatePicker } from '../components/DatePicker'
+import { Popover } from '../components/Popover'
+import type { Sort } from '../components/Table'
 import { Icon } from '../components/Icon'
 import { ActionMenu } from '../components/ActionMenu'
 import { EmptyState } from '../components/EmptyState'
@@ -65,6 +68,8 @@ export function Catalog() {
   const [dialog, setDialog] = useState(false)
   const [q, setQ] = useState('출장 숙박비')
   // 주소 ?theme=paper 로도 연다(시안 비교 · 스크린샷용)
+  const [sort, setSort] = useState<Sort>({ key: 'due', dir: 'asc' })
+  const [picked, setPicked] = useState<string[]>([])
   const [theme, setTheme] = useState(() => new URLSearchParams(location.search).get('theme') ?? '')
   useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme }, [theme])
   return (
@@ -181,6 +186,27 @@ export function Catalog() {
               <TopicColumn order={2} title="출장 중" items={[{ href: '#y', title: '출장여비규정 제9조', summary: '숙박비: 지역별 기준 이내 실비' }]} />
               <TopicColumn order={4} title="해외 출장" items={[{ missing: true, href: '#reg' }]} />
             </ol>
+          </Section>
+
+          <Section id="c-grid" title="Popover · DatePicker · 데이터 그리드(정렬 · 일괄 선택)">
+            <div className={s.row}>
+              <Popover title="필터" trigger={<Button>필터</Button>}>
+                <Checkbox label="총무" defaultChecked /><Checkbox label="회계자금" /><Checkbox label="인사" />
+              </Popover>
+              <div className="w-64"><DatePicker label="작성기한" defaultValue={new Date(2026, 11, 10)} help="달력에서 고릅니다" /></div>
+            </div>
+            <Table caption="회차 안건(정렬 · 선택)" sort={sort} onSort={setSort} selectedIds={picked} onSelectionChange={setPicked}
+              bulkActions={<><Button size="sm">내보내기</Button><Button size="sm" variant="danger">보류</Button></>}
+              columns={[{ key: 'reg', label: '사규', sortable: true }, { key: 'type', label: '유형' }, { key: 'due', label: '작성기한', sortable: true }, { key: 'st', label: '상태' }]}
+              rows={[
+                { id: 'g1', cells: { reg: '사규 분류 및 명칭 지침', type: '제정', due: '2026-12-10', st: <Badge axis="ops" value="normal" /> } },
+                { id: 'g2', cells: { reg: '지원사업비운영관리지침', type: '제정', due: '2026-11-18', st: <Badge axis="ops" value="late">지연 9일</Badge> } },
+                { id: 'g3', cells: { reg: '윤리규정', type: '개정', due: '2026-12-01', st: <Badge axis="ops" value="done">업로드 완료</Badge> } },
+              ].sort((a, b) => {
+                const k = sort.key as 'reg' | 'due'
+                const v = String(a.cells[k]).localeCompare(String(b.cells[k]), 'ko')
+                return sort.dir === 'asc' ? v : -v
+              })} />
           </Section>
 
           <Section id="c-extra" title="Switch · Skeleton · ActionMenu · Accordion · EmptyState">
