@@ -28,7 +28,7 @@ input, textarea { caret-color: var(--color-focus); }
 a { color: var(--color-link); text-underline-offset: 3px; }
 img, svg { display: inline-block; vertical-align: middle; }
 
-/* 가안에는 포커스 표시가 없었다(03 §2). 주황 계열 2px + 간격 2px */
+/* 가안에는 포커스 표시가 없었다(03 §2). 주황(orange-70) 2px + 간격 2px. 다른 테두리에 주황을 쓰지 않아 늘 구분된다 */
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .sr-only {

@@ -1,14 +1,14 @@
-/* ── Toc: 가안 .toc. 현재 조 = 남보라 면 + 굵은 남보라 글자(주황은 주 버튼 몫) ── */
+/* ── Toc: 가안 .toc. 현재 조 = 연주황 면 + 굵은 글자(IXDE 「활성 인덱스」는 주황) ── */
 .toc { font: var(--text-body); }
 .toc a { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-control); color: var(--color-text); text-decoration: none; }
 .toc a:hover { background: var(--color-row-hover-bg); }
-.toc a[aria-current] { background: var(--color-selected-bg); color: var(--color-selected-text); font: var(--text-body-strong); }
+.toc a[aria-current] { background: var(--color-current-bg); color: var(--color-text); font: var(--text-body-strong); }
 .ch { font: var(--text-caption); color: var(--color-text-muted); margin-top: var(--space-2); padding: 0 var(--space-2); }
 .dot { width: 8px; height: 8px; border-radius: 50%; margin-left: auto; background: var(--gray-90); }
 /* 신설은 빈 고리, 변경은 채운 점: 색 대신 모양으로 */
 .dot[data-change='added'] { background: transparent; box-shadow: inset 0 0 0 2px var(--gray-90); }
 
-/* ── ArticleBox: 가안 .art · .art.on. 현재 조 테두리 남보라 ── */
+/* ── ArticleBox: 가안 .art · .art.on. 현재 조 테두리는 회색(gray-60): 주황 포커스 링이 그 안에서도 보이게 ── */
 .art { padding: var(--space-2) var(--space-3); border-radius: var(--radius-card); margin-bottom: var(--space-2); border: 2px solid transparent; }
 .art[aria-current] { border-color: var(--color-current-article-border); background: var(--color-current-article-bg); }
 .artHead { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
@@ -52,5 +52,5 @@
 .sugg li { display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-4); cursor: pointer; }
 .sugg li[aria-selected='true'] { background: var(--color-selected-bg); color: var(--color-selected-text); font: var(--text-body-strong); }
 .kind { margin-left: auto; font: var(--text-caption); color: var(--color-text-muted); }
-/* 흐린 글자는 남보라 면 위에서 4.32:1 → 선택 줄에서는 선택 글자색을 따른다 */
+/* 선택 줄에서는 흐린 글자도 선택 글자색을 따른다 */
 .sugg li[aria-selected='true'] .kind { color: var(--color-selected-text); }

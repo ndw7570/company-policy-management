@@ -19,12 +19,12 @@ const TEXT: [C, C][] = [
   ['primary-text', 'primary-hover'], ['link', 'bg-surface'], ['link', 'current-article-bg'], ['selected-text', 'selected-bg'],
   ['danger', 'bg-surface'], ['danger', 'danger-hover-bg'], ['disabled-text', 'disabled-bg'], ['tooltip-text', 'tooltip-bg'],
   ['text', 'button-hover-bg'], ['text', 'button-pressed-bg'],
-  ['step-current-text', 'step-current-bg'], ['text', 'selected-bg'], ['text', 'current-article-bg'], ['nav-text', 'nav-active'],
+  ['step-current-text', 'step-current-bg'], ['text', 'selected-bg'], ['text', 'current-article-bg'], ['text', 'current-bg'], ['nav-text', 'nav-active'],
 ]
 const NON_TEXT: [C, C][] = [
   ['border-input', 'bg-surface'], ['border-search', 'bg-surface'], ['focus', 'bg-surface'],
   ['current-article-border', 'current-article-bg'], ['nav-active-bar', 'nav-active'], ['focus', 'nav-bg'],
-  ['focus', 'bg-app'], ['focus', 'selected-bg'],
+  ['focus', 'bg-app'], ['focus', 'selected-bg'], ['focus', 'current-bg'], ['focus', 'current-article-bg'],
 ]
 
 describe('색 대비 (WCAG 2.2 AA)', () => {
@@ -44,5 +44,13 @@ const BADGE: [P, P][] = [
 describe('배지 대비', () => {
   it.each(BADGE)('%s / %s ≥ 4.5', (fg, bg) => {
     expect(contrast(primitive[fg], primitive[bg])).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+// critique 2026-12-01 P1: 현재 조 테두리가 포커스와 같은 색이면 그 안의 버튼 포커스가 묻힌다
+describe('포커스 색 구분', () => {
+  it('포커스 링은 현재 조 테두리 · 선택 면과 다른 색이다', () => {
+    expect(color.focus).not.toBe(color['current-article-border'])
+    expect(color.focus).not.toBe(color['selected-bg'])
   })
 })
