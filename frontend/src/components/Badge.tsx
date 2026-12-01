@@ -24,19 +24,16 @@ type Props =
   /** 위계 · 영역 · 공개 등급 · 제정 · 개정 N. 색 없음 */
   | { axis: 'class'; children: ReactNode }
 
-// IXDE badge: 높이 24 · 반경 4 · 캡션 글자. 의미 색 연한 면 + 진한 글자
-const TONE: Record<Tone, string> = {
-  gray: 'bg-[var(--gray-10)] text-[var(--gray-70)]',
-  success: 'bg-[var(--success-5)] text-[var(--success-60)]',
-  warning: 'bg-[var(--warning-5)] text-[var(--warning-60)]',
-  info: 'bg-[var(--info-5)] text-[var(--info-60)]',
-  red: 'bg-[var(--danger-5)] text-[var(--danger-60)]',
-  out: 'bg-[var(--white)] border-[var(--gray-20)] text-[var(--gray-60)]',
+// v7 팔레트 정의(06 §2): 상태색은 면으로 칠하지 않는다. 배지 = 흰 면 + 회색 테두리 + 6px 상태색 점 + 회색 글자
+const DOT: Record<Tone, string | null> = {
+  gray: null, out: null,
+  success: 'bg-[var(--success-60)]', warning: 'bg-[var(--warning-60)]', info: 'bg-[var(--info-60)]', red: 'bg-[var(--danger-60)]',
 }
 function Pill({ tone, strike, children }: { tone: Tone; strike?: boolean; children: ReactNode }) {
   return (
     <UiBadge variant="outline" data-tone={tone} data-strike={strike ? 'true' : undefined}
-      className={cn('h-[var(--badge-height)] rounded-[var(--radius-control)] px-2 align-middle [font:var(--text-caption)]', TONE[tone], tone !== 'out' && 'border-transparent', strike && 'line-through')}>
+      className={cn('h-[var(--badge-height)] gap-1.5 rounded-[var(--radius-control)] border-[var(--gray-20)] bg-[var(--white)] px-2 align-middle text-[var(--gray-70)] [font:var(--text-caption)]', tone === 'gray' && 'bg-[var(--gray-10)] border-transparent', strike && 'line-through')}>
+      {DOT[tone] && <span aria-hidden="true" className={cn('inline-block size-1.5 shrink-0 rounded-full', DOT[tone])} />}
       {children}
     </UiBadge>
   )

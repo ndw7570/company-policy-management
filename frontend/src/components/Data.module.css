@@ -30,10 +30,10 @@
 /* ── ProgressBar: 가안 .bar ── */
 .barWrap { display: flex; align-items: center; gap: var(--space-2); font: var(--text-body); }
 .bar { flex: 1; height: var(--progress-height); background: var(--gray-20); border-radius: var(--radius-pill); overflow: hidden; min-width: 60px; }
-.bar i { display: block; height: 100%; background: var(--gray-70); }
-.bar i[data-tone='late'] { background: var(--danger-50); }
-/* 완료는 IXDE success: 진행 중(진회색)과 색으로도 갈린다 */
-.bar i[data-tone='done'] { background: var(--success-60); }
+/* v7 팔레트 정의(06 §3-5): 막대는 무채색. 진행 gray-40, 완료 gray-90(꽉 찬 짙은 막대). 지연은 옆 배지의 점이 말한다 */
+.bar i { display: block; height: 100%; background: var(--gray-40); }
+.bar i[data-tone='late'] { background: var(--gray-40); }
+.bar i[data-tone='done'] { background: var(--gray-90); }
 
 /* ── ConditionList: 가안 .chk .ok .ng ── */
 .chk { list-style: none; margin: 0; padding: 0; }

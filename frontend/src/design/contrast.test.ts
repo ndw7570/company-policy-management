@@ -39,11 +39,15 @@ describe('색 대비 (WCAG 2.2 AA)', () => {
 type P = keyof typeof primitive
 // Badge.module.css 의 글자 / 면 쌍. 배지는 11px 이라 4.5:1 미만 금지
 const BADGE: [P, P][] = [
-  ['gray-70', 'gray-10'], ['success-60', 'success-5'], ['warning-60', 'warning-5'], ['info-60', 'info-5'], ['danger-60', 'danger-5'], ['gray-60', 'white'],
+  ['gray-70', 'gray-10'], ['gray-70', 'white'],
 ]
 describe('배지 대비', () => {
   it.each(BADGE)('%s / %s ≥ 4.5', (fg, bg) => {
     expect(contrast(primitive[fg], primitive[bg])).toBeGreaterThanOrEqual(4.5)
+  })
+  // v7(06 §2): 상태는 흰 면 위 6px 점으로. 점은 비텍스트라 3:1
+  it.each([['success-60', 'white'], ['warning-60', 'white'], ['info-60', 'white'], ['danger-60', 'white']] as [P, P][])('상태 점 %s / %s ≥ 3', (fg, bg) => {
+    expect(contrast(primitive[fg], primitive[bg])).toBeGreaterThanOrEqual(3)
   })
 })
 

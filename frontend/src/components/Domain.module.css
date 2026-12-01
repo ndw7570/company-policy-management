@@ -1,4 +1,4 @@
-/* ── Toc: 가안 .toc. 현재 조 = 연주황 면 + 굵은 글자(IXDE 「활성 인덱스」는 주황) ── */
+/* ── Toc: 가안 .toc. 현재 조 = gray-10 면 + 굵은 글자(v7 06 §3-3: 선택 · 현재는 무채색) ── */
 .toc { font: var(--text-body); }
 .toc a { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-control); color: var(--color-text); text-decoration: none; }
 .toc a:hover { background: var(--color-row-hover-bg); }
