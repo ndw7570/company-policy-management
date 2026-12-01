@@ -27,12 +27,12 @@ type Props =
 // v7 팔레트 정의(06 §2): 상태색은 면으로 칠하지 않는다. 배지 = 흰 면 + 회색 테두리 + 6px 상태색 점 + 회색 글자
 const DOT: Record<Tone, string | null> = {
   gray: null, out: null,
-  success: 'bg-[var(--success-60)]', warning: 'bg-[var(--warning-60)]', info: 'bg-[var(--info-60)]', red: 'bg-[var(--danger-60)]',
+  success: 'bg-[var(--c-badge-dot-success)]', warning: 'bg-[var(--c-badge-dot-warning)]', info: 'bg-[var(--c-badge-dot-info)]', red: 'bg-[var(--c-badge-dot-danger)]',
 }
 function Pill({ tone, strike, children }: { tone: Tone; strike?: boolean; children: ReactNode }) {
   return (
     <UiBadge variant="outline" data-tone={tone} data-strike={strike ? 'true' : undefined}
-      className={cn('h-[var(--badge-height)] gap-1.5 rounded-[var(--radius-control)] border-[var(--gray-20)] bg-[var(--white)] px-2 align-middle text-[var(--gray-70)] [font:var(--text-caption)]', tone === 'gray' && 'bg-[var(--gray-10)] border-transparent', strike && 'line-through')}>
+      className={cn('h-[var(--badge-height)] gap-1.5 rounded-[var(--radius-control)] border-[var(--c-badge-border)] bg-[var(--c-badge-fill)] px-2 align-middle text-[var(--c-badge-text)] [font:var(--text-caption)]', tone === 'gray' && 'bg-[var(--c-badge-fill-neutral)] border-transparent', strike && 'line-through')}>
       {DOT[tone] && <span aria-hidden="true" className={cn('inline-block size-1.5 shrink-0 rounded-full', DOT[tone])} />}
       {children}
     </UiBadge>

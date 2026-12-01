@@ -1,5 +1,5 @@
 import { Briefcase, Plane, ShieldCheck } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ArticleBox } from '../components/ArticleBox'
 import { Badge } from '../components/Badge'
@@ -58,12 +58,19 @@ function ToastDemo() {
 export function Catalog() {
   const [dialog, setDialog] = useState(false)
   const [q, setQ] = useState('출장 숙박비')
+  const [theme, setTheme] = useState('')
+  useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme }, [theme])
   return (
     <ToastProvider>
       <div className={s.page}>
         <AppShell
           nav={<SideNav menu={MENU} role="L" current="#review" user={{ name: '시연', roleLabel: '법무' }} />}
-          header={<nav aria-label="현재 위치"><ol className={s.crumb}><li>관리</li><li aria-current="page">디자인 부품 카탈로그</li></ol></nav>}
+          header={<>
+            <nav aria-label="현재 위치"><ol className={s.crumb}><li>관리</li><li aria-current="page">디자인 부품 카탈로그</li></ol></nav>
+            <span className={s.sp} />
+            {/* 테마 = 토큰 2층 덮어쓰기(DESIGN.md §2). 문서 루트의 data-theme 하나로 바뀐다 */}
+            <Button aria-pressed={theme === 'paper'} onClick={() => setTheme(theme === 'paper' ? '' : 'paper')}>종이 테마</Button>
+          </>}
         >
           <PageHeader title="디자인 부품 카탈로그" meta={<MetaLine items={['부품 31', '2026-11-30']} />} />
 

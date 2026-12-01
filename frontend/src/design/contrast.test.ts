@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { color, primitive } from './tokens.ts'
+import { color, primitive, themes } from './tokens.ts'
 
 // 03_접근성_점검.md 의 쌍. 토큰 값을 바꾸다 기준 아래로 내려가면 여기서 실패한다
 function lum(hex: string): number {
@@ -19,7 +19,7 @@ const TEXT: [C, C][] = [
   ['primary-text', 'primary-hover'], ['link', 'bg-surface'], ['link', 'current-article-bg'], ['selected-text', 'selected-bg'],
   ['danger', 'bg-surface'], ['danger', 'danger-hover-bg'], ['disabled-text', 'disabled-bg'], ['tooltip-text', 'tooltip-bg'],
   ['text', 'button-hover-bg'], ['text', 'button-pressed-bg'],
-  ['step-current-text', 'step-current-bg'], ['text', 'selected-bg'], ['text', 'current-article-bg'], ['text', 'current-bg'], ['nav-text', 'nav-active'],
+  ['step-current-text', 'step-current-bg'], ['text', 'selected-bg'], ['text', 'current-article-bg'], ['text', 'current-bg'], ['nav-text', 'nav-active'], ['nav-text-strong', 'nav-bg'], ['nav-text-strong', 'nav-active'], ['nav-count-text', 'nav-count-bg'],
 ]
 const NON_TEXT: [C, C][] = [
   ['border-input', 'bg-surface'], ['border-search', 'bg-surface'], ['focus', 'bg-surface'],
@@ -27,12 +27,14 @@ const NON_TEXT: [C, C][] = [
   ['focus', 'bg-app'], ['focus', 'selected-bg'], ['focus', 'current-bg'], ['focus', 'current-article-bg'],
 ]
 
-describe('색 대비 (WCAG 2.2 AA)', () => {
+// 기본(IXDE)과 모든 테마가 같은 쌍을 통과해야 한다: 테마가 역할만 덮어쓰므로 쌍은 공유된다
+const SETS: [string, Record<C, string>][] = [['ixde', color], ...Object.entries(themes).map(([n, t]) => [n, t] as [string, Record<C, string>])]
+describe.each(SETS)('색 대비 (WCAG 2.2 AA) - %s', (_name, c) => {
   it.each(TEXT)('글자 %s / %s ≥ 4.5', (fg, bg) => {
-    expect(contrast(color[fg], color[bg])).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(c[fg], c[bg])).toBeGreaterThanOrEqual(4.5)
   })
   it.each(NON_TEXT)('경계 %s / %s ≥ 3', (fg, bg) => {
-    expect(contrast(color[fg], color[bg])).toBeGreaterThanOrEqual(3)
+    expect(contrast(c[fg], c[bg])).toBeGreaterThanOrEqual(3)
   })
 })
 

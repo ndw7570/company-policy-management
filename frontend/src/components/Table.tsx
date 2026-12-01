@@ -24,7 +24,7 @@ export function Table({ caption, columns, rows, variant = 'default' }: { caption
     addEventListener('resize', measure)
     return () => removeEventListener('resize', measure)
   }, [])
-  const head = variant === 'ink' ? 'bg-[var(--gray-90)] text-[var(--white)]' : 'bg-[var(--color-bg-subtle)] text-[var(--gray-70)]'
+  const head = variant === 'ink' ? 'bg-[var(--gray-90)] text-[var(--white)]' : 'bg-[var(--c-table-head-fill)] text-[var(--c-table-head-text)]'
   return (
     <div className={s.tableWrap} data-more-left={more.left} data-more-right={more.right}>
       {/* 좁은 화면에서 페이지 전체가 아니라 표만 가로로 스크롤되게(WCAG 1.4.10). 스크롤 영역은 키보드로 닿아야 해서 tabIndex */}
@@ -43,7 +43,7 @@ export function Table({ caption, columns, rows, variant = 'default' }: { caption
             {rows.map((r) => (
               // 선택 면(회색)만으로는 흰 바탕과 대비가 약해 글자를 굵게 함께 바꾼다. 한쪽 막대는 쓰지 않는다(impeccable 금지 패턴)
               <TableRow key={r.id} aria-selected={r.selected || undefined}
-                className={cn('border-[var(--color-border)] hover:bg-[var(--color-row-hover-bg)]', r.selected && 'bg-[var(--color-selected-bg)] font-bold hover:bg-[var(--color-selected-bg)]')}>
+                className={cn('border-[var(--c-table-border)] hover:bg-[var(--c-table-row-hover-fill)]', r.selected && 'bg-[var(--c-table-row-selected-fill)] font-bold hover:bg-[var(--c-table-row-selected-fill)]')}>
                 {columns.map((c) => (
                   <TableCell key={c.key} data-numeric={c.numeric || undefined} className={cn('p-2', c.numeric && 'num text-right')}>{r.cells[c.key]}</TableCell>
                 ))}

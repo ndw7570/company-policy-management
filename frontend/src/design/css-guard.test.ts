@@ -68,3 +68,13 @@ describe('CSS 단계 지키기', () => {
     expect(bad.map(where)).toEqual([])
   })
 })
+
+// 모션(DESIGN.md §모션): 길이는 --motion-*, 이징은 --ease-* 만. 밀리초 · cubic-bezier 를 직접 적으면 막는다
+describe('CSS 가드 - 모션', () => {
+  const MOTION = declarations().filter((d) => /^(transition|animation)(-duration|-timing-function)?$/.test(d.prop))
+  it('전환 · 애니메이션 값에 밀리초나 베지어를 직접 쓰지 않는다', () => {
+    // 예외 하나: prefers-reduced-motion 의 0.01ms 일괄 끄기(global.css)
+    const bad = MOTION.filter((d) => d.value !== '0.01ms !important' && /\d+m?s\b|cubic-bezier|ease-in|ease-out|linear\(/.test(d.value) && !/var\(--(motion|ease)-/.test(d.value))
+    expect(bad.map(where)).toEqual([])
+  })
+})

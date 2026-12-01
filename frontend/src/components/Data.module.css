@@ -3,7 +3,7 @@
 .tableScroll { overflow-x: auto; }
 /* 잘린 쪽 가장자리 그림자: 옆으로 더 있다는 신호(Table.tsx 가 data-more-* 를 켠다) */
 .tableWrap { position: relative; }
-.tableWrap::before, .tableWrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: var(--space-4); pointer-events: none; opacity: 0; transition: opacity 120ms ease-out; }
+.tableWrap::before, .tableWrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: var(--space-4); pointer-events: none; opacity: 0; transition: opacity var(--motion-quick) var(--ease-out); }
 .tableWrap::before { left: 0; background: linear-gradient(to right, var(--color-scroll-shade), transparent); }
 .tableWrap::after { right: 0; background: linear-gradient(to left, var(--color-scroll-shade), transparent); }
 .tableWrap[data-more-left='true']::before, .tableWrap[data-more-right='true']::after { opacity: 1; }
@@ -29,11 +29,11 @@
 
 /* ── ProgressBar: 가안 .bar ── */
 .barWrap { display: flex; align-items: center; gap: var(--space-2); font: var(--text-body); }
-.bar { flex: 1; height: var(--progress-height); background: var(--gray-20); border-radius: var(--radius-pill); overflow: hidden; min-width: 60px; }
+.bar { flex: 1; height: var(--progress-height); background: var(--c-progress-track); border-radius: var(--radius-pill); overflow: hidden; min-width: 60px; }
 /* v7 팔레트 정의(06 §3-5): 막대는 무채색. 진행 gray-40, 완료 gray-90(꽉 찬 짙은 막대). 지연은 옆 배지의 점이 말한다 */
-.bar i { display: block; height: 100%; background: var(--gray-40); }
-.bar i[data-tone='late'] { background: var(--gray-40); }
-.bar i[data-tone='done'] { background: var(--gray-90); }
+.bar i { display: block; height: 100%; background: var(--c-progress-fill); }
+.bar i[data-tone='late'] { background: var(--c-progress-fill); }
+.bar i[data-tone='done'] { background: var(--c-progress-fill-done); }
 
 /* ── ConditionList: 가안 .chk .ok .ng ── */
 .chk { list-style: none; margin: 0; padding: 0; }
