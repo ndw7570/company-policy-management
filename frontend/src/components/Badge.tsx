@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
-import s from './Badge.module.css'
+import { Badge as UiBadge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 
-// 색은 축 안에서만 뜻을 가진다(01_토큰 §2). 축을 타입으로 받아 「확정 = 개정 = 전사공개 = 초록」 같은 겹침을 막는다
+// v6: 뼈대는 shadcn Badge, 색은 IXDE bg-light-* 토큰. 색은 축 안에서만 뜻을 가진다(01_토큰 §2). 축을 타입으로 받아 「확정 = 개정 = 전사공개 = 초록」 같은 겹침을 막는다
 type Tone = 'gray' | 'success' | 'warning' | 'info' | 'red' | 'out'
 
 const REVISION = {
@@ -23,20 +24,38 @@ type Props =
   /** 위계 · 영역 · 공개 등급 · 제정 · 개정 N. 색 없음 */
   | { axis: 'class'; children: ReactNode }
 
+// IXDE badge: 높이 24 · 반경 4 · 캡션 글자. 의미 색 연한 면 + 진한 글자
+const TONE: Record<Tone, string> = {
+  gray: 'bg-[var(--gray-10)] text-[var(--gray-70)]',
+  success: 'bg-[var(--success-5)] text-[var(--success-60)]',
+  warning: 'bg-[var(--warning-5)] text-[var(--warning-60)]',
+  info: 'bg-[var(--info-5)] text-[var(--info-60)]',
+  red: 'bg-[var(--danger-5)] text-[var(--danger-60)]',
+  out: 'bg-[var(--white)] border-[var(--gray-20)] text-[var(--gray-60)]',
+}
+function Pill({ tone, strike, children }: { tone: Tone; strike?: boolean; children: ReactNode }) {
+  return (
+    <UiBadge variant="outline" data-tone={tone} data-strike={strike ? 'true' : undefined}
+      className={cn('h-[var(--badge-height)] rounded-[var(--radius-control)] px-2 align-middle [font:var(--text-caption)]', TONE[tone], tone !== 'out' && 'border-transparent', strike && 'line-through')}>
+      {children}
+    </UiBadge>
+  )
+}
+
 export function Badge(props: Props) {
-  if (props.axis === 'class') return <span className={s.bd} data-tone="gray">{props.children}</span>
+  if (props.axis === 'class') return <Pill tone="gray">{props.children}</Pill>
   if (props.axis === 'revision') {
     const [label, tone] = REVISION[props.value]
     return (
-      <span className={s.bd} data-tone={tone} data-strike={props.value === 'discarded' ? 'true' : undefined}>
+      <Pill tone={tone} strike={props.value === 'discarded'}>
         <span className="sr-only">판 상태: </span>{label}
-      </span>
+      </Pill>
     )
   }
   if (props.axis === 'change') {
     const [label, tone] = CHANGE[props.value]
-    return <span className={s.bd} data-tone={tone}>{label}</span>
+    return <Pill tone={tone}>{label}</Pill>
   }
   const [label, tone] = OPS[props.value]
-  return <span className={s.bd} data-tone={tone}>{props.children ?? label}</span>
+  return <Pill tone={tone}>{props.children ?? label}</Pill>
 }

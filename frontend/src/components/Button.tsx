@@ -1,7 +1,9 @@
 import { useId, type ComponentPropsWithRef, type MouseEvent, type ReactNode } from 'react'
+import { Button as UiButton } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import s from './Button.module.css'
 
-// React 19: ref 가 일반 속성이라 forwardRef 없이 ...rest 로 button 까지 간다(ConfirmDialog 첫 포커스용)
+// v6: 뼈대는 shadcn Button, 색 · 반경은 IXDE 토큰(tailwind.css 의 테마 변수). 바깥 사용법은 v5 와 같다
 type Props = Omit<ComponentPropsWithRef<'button'>, 'disabled'> & {
   variant?: 'default' | 'primary' | 'danger'
   /** 주면 비활성. 왜 못 누르는지 버튼 옆에 글자로 보인다(가안은 투명도만 있어 이유를 알 수 없었다) */
@@ -9,6 +11,8 @@ type Props = Omit<ComponentPropsWithRef<'button'>, 'disabled'> & {
   loading?: boolean
   icon?: ReactNode
 }
+
+const UI_VARIANT = { default: 'outline', primary: 'default', danger: 'outline' } as const
 
 export function Button({ variant = 'default', disabledReason, loading, icon, children, onClick, type = 'button', className, ...rest }: Props) {
   const reasonId = useId()
@@ -19,11 +23,18 @@ export function Button({ variant = 'default', disabledReason, loading, icon, chi
     onClick?.(e)
   }
   const button = (
-    <button
+    <UiButton
       {...rest}
       type={type}
-      className={[s.btn, className].filter(Boolean).join(' ')}
+      variant={UI_VARIANT[variant]}
       data-variant={variant}
+      className={cn(
+        variant === 'primary' && 'font-bold',
+        variant === 'danger' && 'border-destructive text-destructive hover:bg-[var(--color-danger-hover-bg)] hover:text-destructive',
+        disabledReason && 'cursor-not-allowed border-border bg-[var(--color-disabled-bg)] text-[var(--color-disabled-text)] hover:bg-[var(--color-disabled-bg)] hover:text-[var(--color-disabled-text)]',
+        loading && 'cursor-progress',
+        className,
+      )}
       aria-disabled={disabledReason ? true : undefined}
       aria-busy={loading ? true : undefined}
       aria-describedby={disabledReason ? reasonId : rest['aria-describedby']}
@@ -31,7 +42,7 @@ export function Button({ variant = 'default', disabledReason, loading, icon, chi
     >
       {icon}
       {children}
-    </button>
+    </UiButton>
   )
   if (!disabledReason) return button
   return (

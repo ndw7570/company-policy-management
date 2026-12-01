@@ -25,8 +25,9 @@ describe('ConfirmDialog', () => {
   it('모달 대화상자로 열리고 첫 포커스는 「취소」', async () => {
     render(<DialogHarness />)
     await userEvent.click(screen.getByRole('button', { name: '확정' }))
-    const dialog = screen.getByRole('dialog', { name: '확정' })
-    expect(dialog).toHaveAttribute('aria-modal', 'true')
+    // v6: 되돌릴 수 없는 확인이라 alertdialog. Radix 는 aria-modal 대신 뒤쪽 내용을 aria-hidden 으로 가린다
+    const dialog = screen.getByRole('alertdialog', { name: '확정' })
+    expect(document.querySelector('main, body > div[aria-hidden="true"]')).not.toBeNull()
     expect(dialog).toHaveAccessibleDescription('판이 잠기고 개정 3이 현행이 됩니다. 되돌릴 수 없습니다.')
     expect(screen.getByRole('button', { name: '취소' })).toHaveFocus()
     await expectNoA11yViolations(document.body)
@@ -44,7 +45,7 @@ describe('ConfirmDialog', () => {
     const opener = screen.getByRole('button', { name: '확정' })
     await userEvent.click(opener)
     await userEvent.keyboard('{Escape}')
-    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.queryByRole('alertdialog')).toBeNull()
     expect(opener).toHaveFocus()
   })
   it('확정을 누르면 실행한다', async () => {

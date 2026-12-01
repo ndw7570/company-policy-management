@@ -1,14 +1,6 @@
-/* 라벨 12 · 입력 14 · 높이 32 — 옆 버튼과 같은 높이 · 같은 글자(05 §2 · §4) */
+/* v6: 입력 상자 모양은 shadcn(ui/input · textarea · native-select) + IXDE 테마 변수. 여기엔 라벨 · 도움말 · 오류만 */
 .field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .label { font: var(--text-caption); color: var(--color-text-muted); }
 .req { color: var(--color-danger); }
-.control {
-  height: var(--control-md); padding: 0 var(--space-2); width: 100%;
-  border: 1px solid var(--color-border-input); border-radius: var(--radius-control);
-  background: var(--color-bg-surface); font: var(--text-body);
-}
-textarea.control { height: auto; min-height: calc(var(--control-md) * 2); padding: var(--space-2); resize: vertical; }
-.control[aria-invalid='true'] { border-color: var(--color-danger); }
-.control:disabled, .control[readonly] { background: var(--color-bg-subtle); color: var(--color-text-muted); }
 .help { font: var(--text-caption); color: var(--color-text-muted); }
 .error { font: var(--text-caption); color: var(--color-danger); }

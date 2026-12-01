@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { Checkbox, RadioGroup } from './Choice'
@@ -22,8 +22,10 @@ describe('RadioGroup', () => {
     const { container } = render(<RadioGroup legend="공개 등급" name="d" options={['전사공개', '제한공개', '비공개']} defaultValue="전사공개" />)
     expect(screen.getByRole('group', { name: '공개 등급' })).toBeInTheDocument()
     screen.getByRole('radio', { name: '전사공개' }).focus()
-    await userEvent.keyboard('{ArrowDown}')
-    expect(screen.getByRole('radio', { name: '제한공개' })).toBeChecked()
+    // Radix 는 화살표가 「눌린 동안」 옮겨 간 포커스에서 고른다. 포커스 이동이 한 틱 늦어, 키를 누른 채 확인하고 뗀다(실제 손은 늘 더 늦게 뗀다)
+    await userEvent.keyboard('{ArrowDown>}')
+    await waitFor(() => expect(screen.getByRole('radio', { name: '제한공개' })).toBeChecked())
+    await userEvent.keyboard('{/ArrowDown}')
     await expectNoA11yViolations(container)
   })
 })

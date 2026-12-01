@@ -11,6 +11,8 @@
   --indent-hang: 1.3em;
 }
 
+/* v6: 요소 초기화는 Tailwind 와 같은 base 레이어에 둔다. 레이어 밖에 두면 shadcn 의 글자색 · 크기 클래스(utilities 레이어)를 덮는다 */
+@layer base {
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -27,8 +29,10 @@ h1, h2, h3 { text-wrap: balance; }
 ::selection { background: var(--color-selected-bg); color: var(--color-selected-text); }
 input, textarea { caret-color: var(--color-focus); }
 :root { accent-color: var(--gray-90); }
-a { color: var(--color-link); text-underline-offset: 3px; }
+/* Tailwind 초기화가 밑줄을 지운다 → 링크는 색만으로 구분하지 않게 밑줄을 되살린다(WCAG 1.4.1) */
+a { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
 img, svg { display: inline-block; vertical-align: middle; }
+}
 
 /* 가안에는 포커스 표시가 없었다(03 §2). 주황(orange-70) 2px + 간격 2px. 다른 테두리에 주황을 쓰지 않아 늘 구분된다 */
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }

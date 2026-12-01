@@ -1,32 +1,4 @@
-/* 가안 .btn · .btn.p · .btn.d. 같은 줄의 입력 · 선택과 높이(32) · 글자(14)를 맞춘다(05 §2 · §4) */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
-  height: var(--control-md); padding: 0 var(--space-3);
-  border: 1px solid var(--color-border); border-radius: var(--radius-control);
-  background: var(--color-bg-surface); color: var(--color-text);
-  font: var(--text-body); cursor: pointer; white-space: nowrap;
-}
-.btn:hover { background: var(--color-button-hover-bg); }
-.btn:active { background: var(--color-button-pressed-bg); }
-
-.btn[data-variant='primary'] { background: var(--color-primary-bg); border-color: var(--color-primary-bg); color: var(--color-primary-text); font: var(--text-body-strong); }
-.btn[data-variant='primary']:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); }
-/* 누름 면을 더 어둡게 하면 먹 글씨 대비가 3.43:1 로 떨어져 그림자로 표현한다 */
-.btn[data-variant='primary']:active { background: var(--color-primary-hover); box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.18); }
-
-.btn[data-variant='danger'] { border-color: var(--color-danger); color: var(--color-danger); }
-.btn[data-variant='danger']:hover { background: var(--color-danger-hover-bg); }
-
-.btn[aria-disabled='true'], .btn[aria-disabled='true']:hover, .btn[aria-disabled='true']:active {
-  background: var(--color-disabled-bg); border-color: var(--color-border); color: var(--color-disabled-text);
-  box-shadow: none; cursor: not-allowed;
-}
-.btn[aria-busy='true'] { cursor: progress; }
-
+/* v6: 버튼 모양은 shadcn Button(ui/button.tsx) + IXDE 테마 변수. 여기엔 비활성 이유 배치만 남는다 */
 /* 이유 글자가 좁은 폭에서 한 글자씩 꺾이지 않게: 자리가 없으면 버튼 아래 줄로 내린다 */
 .wrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .reason { font: var(--text-caption); color: var(--color-text-muted); }
-
-@media (pointer: coarse) {
-  .btn { height: var(--control-lg); }
-}

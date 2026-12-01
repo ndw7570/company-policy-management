@@ -1,5 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+// shadcn/ui(v6) 용 Tailwind. 레이어 안에 있어 레이어 밖의 global.css · CSS Modules 가 이긴다
+import './design/tailwind.css'
 import './design/global.css'
 import App from './App.tsx'
 import { Catalog } from './catalog/Catalog.tsx'

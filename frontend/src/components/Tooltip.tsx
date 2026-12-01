@@ -1,18 +1,16 @@
-import { cloneElement, useId, useState, type KeyboardEvent, type ReactElement } from 'react'
-import s from './Overlay.module.css'
+import type { ReactElement } from 'react'
+import { Tooltip as UiTooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
-type Props = { text: string; children: ReactElement<{ 'aria-describedby'?: string }> }
+type Props = { text: string; children: ReactElement }
 
-// 마우스로만 열리는 툴팁은 키보드 사용자가 못 본다 → 포커스로도 열고, Esc 로 닫고, 위로 옮겨도 유지(WCAG 1.4.13)
+// v6: shadcn Tooltip(Radix). 포커스로도 열리고, Esc 로 닫히고, 위로 옮겨도 유지된다(WCAG 1.4.13). 열리면 aria-describedby 로 연결
 export function Tooltip({ text, children }: Props) {
-  const id = useId()
-  const [open, setOpen] = useState(false)
-  const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
   return (
-    <span className={s.tipWrap} onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
-      onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onKeyDown={key}>
-      {cloneElement(children, { 'aria-describedby': open ? id : undefined })}
-      {open && <span role="tooltip" id={id} className={s.tip}>{text}</span>}
-    </span>
+    <TooltipProvider delayDuration={200}>
+      <UiTooltip>
+        <TooltipTrigger asChild>{children}</TooltipTrigger>
+        <TooltipContent className="bg-[var(--color-tooltip-bg)] text-[var(--color-tooltip-text)] [font:var(--text-caption)]">{text}</TooltipContent>
+      </UiTooltip>
+    </TooltipProvider>
   )
 }
