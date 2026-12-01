@@ -1,28 +1,41 @@
 /* 색은 3층 부품 토큰(--c-nav-*)만: 테마(data-theme="paper")가 밝은 메뉴 판으로 덮어쓴다.
-   v4 IXDE GNB: 짙은 면(gray-90)이 캔버스 위에 둥근 판으로 뜬다(반경 12 · 그림자). 묶음 제목 주황 글자(IXDE category label). 건수 배지는 회색(주황 남용 방지).
-   현재 메뉴 = 흰 10% 면 + 굵은 흰 글자(IXDE 규칙, 옆 막대 없음) */
-.side { width: var(--nav-width); background: var(--c-nav-fill); color: var(--c-nav-text); padding: var(--space-4) var(--space-2); display: flex; flex-direction: column; flex: none; margin: var(--space-4) 0 var(--space-4) var(--space-4); border-radius: var(--radius-panel); box-shadow: var(--shadow-card); position: sticky; top: var(--space-4); height: calc(100vh - var(--space-4) * 2); align-self: flex-start; overflow-y: auto; }
+   v4 IXDE GNB: 짙은 면(gray-90)이 캔버스 위에 둥근 판으로 뜬다(반경 12 · 그림자). 묶음 제목 주황 글자(IXDE category label).
+   현재 메뉴 = 흰 10% 면 + 굵은 글자(IXDE 규칙, 옆 막대 없음). 건수 배지는 회색(주황 남용 방지) */
+.side { width: var(--nav-width); background: var(--c-nav-fill); color: var(--c-nav-text); padding: var(--space-4) var(--space-2); display: flex; flex-direction: column; flex: none; margin: var(--space-4) 0 var(--space-4) var(--space-4); border-radius: var(--radius-panel); box-shadow: var(--shadow-card); position: sticky; top: var(--space-4); height: calc(100vh - var(--space-4) * 2); align-self: flex-start; overflow-y: auto; overflow-x: hidden; transition: width var(--motion-basic) var(--ease-out); }
 /* 긴 본문을 내려도 메뉴 판은 화면에 붙어 있다(IXDE 는 100vh 고정 화면 기준이라 스크롤 페이지에서는 sticky 로 맞춘다) */
 .side :focus-visible { outline-color: var(--color-focus); }
-.head { margin: 0 var(--space-2) var(--space-4); }
-.logo { display: flex; align-items: center; gap: var(--space-2); color: var(--c-nav-text-strong); font: var(--text-body-strong); }
+.head { margin: 0 var(--space-2) var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.logo { display: flex; align-items: center; gap: var(--space-2); color: var(--c-nav-text-strong); font: var(--text-body-strong); white-space: nowrap; }
 .body { display: flex; flex-direction: column; flex: 1; }
 .toggle { display: none; }
+.collapse { display: inline-flex; align-items: center; justify-content: center; width: var(--control-md); height: var(--control-md); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--c-nav-text); cursor: pointer; flex: none; }
+.collapse:hover { background: var(--c-nav-fill-active); color: var(--c-nav-text-strong); }
 .logo i { background: var(--orange-50); color: var(--gray-90); font: var(--text-caption-strong); font-style: normal; border-radius: var(--radius-control); padding: 0 var(--space-1); }
-.grp { font: var(--text-caption-strong); color: var(--c-nav-text-group); margin: var(--space-3) var(--space-2) var(--space-1); }
+.grp { font: var(--text-caption-strong); color: var(--c-nav-text-group); margin: var(--space-3) var(--space-2) var(--space-1); white-space: nowrap; }
 .list { list-style: none; margin: 0; padding: 0; }
-.m { display: flex; justify-content: space-between; align-items: center; height: var(--control-lg); padding: 0 var(--space-3); border-radius: var(--radius-card); font: var(--text-body); color: var(--c-nav-text); text-decoration: none; }
+.m { display: flex; align-items: center; gap: var(--space-2); height: var(--control-lg); padding: 0 var(--space-3); border-radius: var(--radius-card); font: var(--text-body); color: var(--c-nav-text); text-decoration: none; white-space: nowrap; transition: background-color var(--motion-quick) var(--ease-out), color var(--motion-quick) var(--ease-out); }
+.m > svg { flex: none; }
+.m .label { flex: 1; }
 .m:hover { color: var(--c-nav-text-strong); background: var(--c-nav-fill-active); }
 .m[aria-current='page'] { background: var(--c-nav-fill-active); color: var(--c-nav-text-strong); font: var(--text-body-strong); }
 .count { display: inline-flex; align-items: center; height: var(--badge-height); background: var(--c-nav-count-fill); color: var(--c-nav-count-text); border-radius: var(--radius-pill); padding: 0 var(--space-2); font: var(--text-caption-strong); }
 .me { margin-top: auto; border-top: 1px solid var(--c-nav-fill-active); padding: var(--space-3) var(--space-2) 0; font: var(--text-caption); color: var(--c-nav-text-strong); }
 .me span { display: block; color: var(--c-nav-text); }
+.me span:first-child { color: var(--c-nav-text-strong); }
 
-/* 좁은 화면: 메뉴를 위쪽 한 줄(로고 + 「메뉴」 버튼)로 접는다. 떠 있는 판 대신 가장자리에 붙인다 */
+/* 접힌 레일(56px): 글자 · 묶음 제목 · 건수를 숨기고 아이콘만 남긴다. 이름은 title + sr-only 로 남는다(DESIGN.md §메뉴) */
+.side[data-collapsed='true'] { width: var(--nav-width-sm); padding-left: var(--space-1); padding-right: var(--space-1); }
+.side[data-collapsed='true'] .label, .side[data-collapsed='true'] .count, .side[data-collapsed='true'] .grp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.side[data-collapsed='true'] .head { margin-left: 0; margin-right: 0; justify-content: center; flex-wrap: wrap; }
+.side[data-collapsed='true'] .m { justify-content: center; padding: 0; }
+.side[data-collapsed='true'] .me { padding-left: 0; padding-right: 0; }
+
+/* 좁은 화면: 메뉴를 위쪽 한 줄(로고 + 「메뉴」 버튼)로 접는다. 떠 있는 판 대신 가장자리에 붙인다. 레일 접기는 쓰지 않는다 */
 @media (max-width: 899px) {
   .side { width: auto; margin: 0; border-radius: 0; box-shadow: none; position: static; height: auto; padding: var(--space-2) var(--space-3); }
-  .head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: 0; }
+  .head { margin: 0; }
   .toggle { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-lg); padding: 0 var(--space-3); border: 1px solid var(--c-nav-fill-active); border-radius: var(--radius-control); background: transparent; color: var(--c-nav-text-strong); font: var(--text-body-strong); cursor: pointer; }
+  .collapse { display: none; }
   .where { font: var(--text-body); color: var(--c-nav-text); }
   .body[data-open='false'] { display: none; }
   .body { padding: var(--space-2) 0; }

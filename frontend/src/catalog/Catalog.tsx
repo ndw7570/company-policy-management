@@ -1,4 +1,4 @@
-import { Briefcase, Plane, ShieldCheck } from 'lucide-react'
+import { Bell, BookOpen, Briefcase, ClipboardCheck, Gauge, Home, Plane, Repeat, Search, ShieldCheck } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ArticleBox } from '../components/ArticleBox'
@@ -37,9 +37,9 @@ import s from './Catalog.module.css'
 
 // 개발자 · 디자이너가 부품의 모든 상태를 한 화면에서 확인하는 곳. 데이터는 가안 화면에서 가져온 가상 값
 const MENU: NavItem[] = [
-  { group: '', items: [{ href: '#home', label: '홈', roles: 'EOXLS' }, { href: '#find', label: '사규 찾기', roles: 'EOXLS' }, { href: '#alerts', label: '내 알림', roles: 'EOXLS', count: 2 }] },
-  { group: '운영 현황', items: [{ href: '#dash', label: '정비 현황', roles: 'XL' }, { href: '#rounds', label: '회차 진행', roles: 'XL' }] },
-  { group: '관리', items: [{ href: '#review', label: '조문 검수', roles: 'L', count: 4 }, { href: '#ledger', label: '관리대장', roles: 'L' }] },
+  { group: '', items: [{ href: '#home', label: '홈', roles: 'EOXLS', icon: Home }, { href: '#find', label: '사규 찾기', roles: 'EOXLS', icon: Search }, { href: '#alerts', label: '내 알림', roles: 'EOXLS', count: 2, icon: Bell }] },
+  { group: '운영 현황', items: [{ href: '#dash', label: '정비 현황', roles: 'XL', icon: Gauge }, { href: '#rounds', label: '회차 진행', roles: 'XL', icon: Repeat }] },
+  { group: '관리', items: [{ href: '#review', label: '조문 검수', roles: 'L', count: 4, icon: ClipboardCheck }, { href: '#ledger', label: '관리대장', roles: 'L', icon: BookOpen }] },
 ]
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
