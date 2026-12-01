@@ -1,5 +1,5 @@
 /* ── ConfirmDialog: 카드 모양(반경 10) + 겹침 그림자 ── */
-.backdrop { position: fixed; inset: 0; background: rgb(17 24 39 / 0.4); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.backdrop { position: fixed; inset: 0; background: var(--color-backdrop); display: flex; align-items: center; justify-content: center; z-index: 50; }
 .dialog { width: min(480px, calc(100vw - 32px)); background: var(--color-bg-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay); padding: var(--space-6); }
 .dialogTitle { margin: 0 0 var(--space-2); font: var(--text-title); }
 .dialogBody { font: var(--text-body); }
