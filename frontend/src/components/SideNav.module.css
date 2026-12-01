@@ -41,3 +41,15 @@
   .body { padding: var(--space-2) 0; }
   .me { margin-top: var(--space-3); }
 }
+
+/* 하위 메뉴(DESIGN.md §7): 묶음 제목 아래 한 단계만. 들여쓰기 12, 글자 한 단 작게. 접힌 레일에서는 숨긴다(상위 항목 title 로만) */
+.subToggle { display: inline-flex; align-items: center; justify-content: center; width: var(--control-sm); height: var(--control-sm); border: 0; border-radius: var(--radius-control); background: transparent; color: inherit; cursor: pointer; flex: none; }
+.subToggle > svg { transition: transform var(--motion-quick) var(--ease-out); }
+.subToggle[aria-expanded='true'] > svg { transform: rotate(180deg); }
+.sub { list-style: none; margin: 0; padding: 0 0 0 var(--space-3); }
+.sub .m { height: var(--control-md); font: var(--text-caption); }
+.side[data-collapsed='true'] .sub, .side[data-collapsed='true'] .subToggle { display: none; }
+/* 링크 + 펼침 버튼 한 줄. 링크가 폭을 차지하고 버튼은 오른쪽 끝 */
+.item { display: flex; align-items: center; gap: var(--space-1); }
+.item .m { flex: 1; min-width: 0; }
+.side[data-collapsed='true'] .item { justify-content: center; }

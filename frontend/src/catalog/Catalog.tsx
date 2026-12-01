@@ -42,7 +42,7 @@ import s from './Catalog.module.css'
 const MENU: NavItem[] = [
   { group: '', items: [{ href: '#home', label: '홈', roles: 'EOXLS', icon: Home }, { href: '#find', label: '사규 찾기', roles: 'EOXLS', icon: Search }, { href: '#alerts', label: '내 알림', roles: 'EOXLS', count: 2, icon: Bell }] },
   { group: '운영 현황', items: [{ href: '#dash', label: '정비 현황', roles: 'XL', icon: Gauge }, { href: '#rounds', label: '회차 진행', roles: 'XL', icon: Repeat }] },
-  { group: '관리', items: [{ href: '#review', label: '조문 검수', roles: 'L', count: 4, icon: ClipboardCheck }, { href: '#ledger', label: '관리대장', roles: 'L', icon: BookOpen }] },
+  { group: '관리', items: [{ href: '#review', label: '조문 검수', roles: 'L', count: 4, icon: ClipboardCheck }, { href: '#ledger', label: '관리대장', roles: 'L', icon: BookOpen, children: [{ href: '#ledger-list', label: '사규 목록' }, { href: '#ledger-forms', label: '서식' }] }] },
 ]
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
