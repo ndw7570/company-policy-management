@@ -26,7 +26,13 @@ import { ToastProvider } from '../components/Toast'
 import { Tile, TopicColumn } from '../components/Topic'
 import { Tooltip } from '../components/Tooltip'
 import { useToast } from '../components/useToast'
-import { Link2 } from 'lucide-react'
+import { Copy, Link2, Trash2 } from 'lucide-react'
+import { Accordion } from '../components/Accordion'
+import { Icon } from '../components/Icon'
+import { ActionMenu } from '../components/ActionMenu'
+import { EmptyState } from '../components/EmptyState'
+import { Skeleton } from '../components/Skeleton'
+import { Switch } from '../components/Switch'
 import s from './Catalog.module.css'
 
 // 개발자 · 디자이너가 부품의 모든 상태를 한 화면에서 확인하는 곳. 데이터는 가안 화면에서 가져온 가상 값
@@ -58,7 +64,8 @@ function ToastDemo() {
 export function Catalog() {
   const [dialog, setDialog] = useState(false)
   const [q, setQ] = useState('출장 숙박비')
-  const [theme, setTheme] = useState('')
+  // 주소 ?theme=paper 로도 연다(시안 비교 · 스크린샷용)
+  const [theme, setTheme] = useState(() => new URLSearchParams(location.search).get('theme') ?? '')
   useEffect(() => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme }, [theme])
   return (
     <ToastProvider>
@@ -169,6 +176,32 @@ export function Catalog() {
               <TopicColumn order={2} title="출장 중" items={[{ href: '#y', title: '출장여비규정 제9조', summary: '숙박비: 지역별 기준 이내 실비' }]} />
               <TopicColumn order={4} title="해외 출장" items={[{ missing: true, href: '#reg' }]} />
             </ol>
+          </Section>
+
+          <Section id="c-extra" title="Switch · Skeleton · ActionMenu · Accordion · EmptyState">
+            <div className={s.grid3}>
+              <Card title="설정" headingLevel={3}>
+                <Switch label="개정 알림 받기" description="확정 때 메일" defaultChecked />
+                <Switch label="비공개로 전환" />
+              </Card>
+              <Card title="불러오는 중" headingLevel={3}><Skeleton lines={3} /></Card>
+              <Card title="행 동작 메뉴" headingLevel={3}>
+                <ActionMenu label="출장여비규정 더 보기" items={[
+                  { label: '복제', icon: <Icon icon={Copy} />, onSelect: () => {} },
+                  'separator',
+                  { label: '폐기', icon: <Icon icon={Trash2} />, danger: true, onSelect: () => {} },
+                ]} />
+              </Card>
+            </div>
+            <div className={s.grid3}>
+              <Accordion label="부칙" defaultOpen={['a1']} items={[
+                { id: 'a1', title: '부칙 (2026-01-01)', body: '이 규정은 2026년 1월 1일부터 시행한다.' },
+                { id: 'a2', title: '부칙 (2024-07-01)', body: '종전 규정에 따라 지급된 여비는 이 규정에 따른 것으로 본다.' },
+              ]} />
+              <Card headingLevel={3}>
+                <EmptyState title="검색 결과가 없습니다" description="사규 이름 · 조문 내용 · 상황별 찾기에서 「숙박」 같은 짧은 말로 다시 찾아보세요" action={<Button onClick={() => setQ('')}>조건 지우기</Button>} />
+              </Card>
+            </div>
           </Section>
         </AppShell>
       </div>
